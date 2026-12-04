@@ -3,7 +3,7 @@
 ## Implementação
 
 - Preserve a execução estática em HTML, CSS e JavaScript nativo e os caminhos relativos para GitHub Pages.
-- Escreva a interface em português brasileiro. Garanta que os recursos de exploração funcionem por toque e por teclado.
+- Use português brasileiro como idioma de referência e mantenha os textos da interface e do catálogo completos em `src/locales/`. Preserve os identificadores e faixas ao alterar traduções. Garanta que os recursos de exploração funcionem por toque e por teclado.
 - Mantenha dados em `src/catalog.mjs`, operações de domínio puras em `src/model.mjs` e projeção e interação visual em módulos independentes. Uma visualização alternativa deve poder consumir os mesmos dados.
 - Execute `node --test` e verifique seleção, filtros, comparação, rotação e zoom em telas estreitas e largas antes de publicar alterações nesses fluxos.
 

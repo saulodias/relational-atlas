@@ -10,9 +10,10 @@ test('catálogo tem identificadores únicos, filtros válidos e três intervalos
   for (const region of regions) {
     assert.ok(/^[a-z-]+$/.test(region.id), region.id);
     assert.ok(/^#[0-9a-f]{6}$/i.test(region.color), region.id);
-    assert.ok(focuses.some(focus => region.focus === focus.id), region.id);
+    assert.ok(focuses.includes(region.focus), region.id);
     assert.deepEqual(Object.keys(region.bounds), axes.map(axis => axis.key));
-    assert.ok(region.description && region.short && Object.keys(region.properties).length);
+    assert.ok(region.properties.length);
+    assert.equal(new Set(region.properties).size, region.properties.length);
     for (const [start, end] of Object.values(region.bounds)) {
       assert.ok(Number.isInteger(start) && Number.isInteger(end));
       assert.ok(0 <= start && start < end && end <= 100);

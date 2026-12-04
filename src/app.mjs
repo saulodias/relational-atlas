@@ -1,5 +1,6 @@
 import { axes, focuses, regions } from './catalog.mjs';
 import { createCube } from './cube.mjs';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs';
 import { filterRegions, intersect, toggleComparison, visibleSelection } from './model.mjs';
 
 const filters = document.querySelector('#filters');
@@ -11,6 +12,7 @@ const stageDetail = document.querySelector('#stage-detail-link');
 const announcement = document.querySelector('#announcement');
 const canvas = document.querySelector('#cube');
 const reset = document.querySelector('#reset-view');
+const languagePicker = document.querySelector('#language');
 const zoomButtons = [...document.querySelectorAll('[data-zoom]')];
 const orbitButtons = [...document.querySelectorAll('[data-orbit]')];
 const byId = new Map(regions.map(region => [region.id, region]));
@@ -24,35 +26,71 @@ const orbit = {
 let focus = 'todos';
 let selection = [];
 let comparing = false;
+let translator;
+
+const t = (key, values) => translator.message(key, values);
+const regionCopy = region => translator.locale.regions[region.id];
 
 const cube = createCube(canvas, select, zoom => {
   zoomButtons[0].disabled = zoom <= .7;
   zoomButtons[1].disabled = zoom >= 1.3;
 });
 
-document.querySelector('#axis-legend').innerHTML = axes.map(axis => (
-  `<li><span class="axis-key" style="--axis:${axis.color}">${axis.symbol}</span>${axis.label}</li>`
-)).join('');
+for (const [tag, locale] of Object.entries(locales)) {
+  const option = new Option(locale.name, tag);
+  option.lang = tag;
+  option.dir = locale.dir;
+  languagePicker.add(option);
+}
 
-filters.innerHTML = [{ id: 'todos', label: 'Todos' }, ...focuses].map(({ id, label }) => (
-  `<button type="button" class="filter-button" data-filter="${id}" aria-pressed="false">${label}</button>`
-)).join('');
+function changeLanguage(tag) {
+  translator = createTranslator(tag);
+  document.documentElement.lang = tag;
+  document.documentElement.dir = translator.locale.dir;
+  document.title = t('title');
+  document.querySelector('meta[name="description"]').content = t('metaDescription');
+  languagePicker.value = tag;
+  announcement.textContent = '';
+  for (const element of document.querySelectorAll('[data-i18n]')) {
+    element.textContent = t(element.dataset.i18n);
+  }
+  for (const element of document.querySelectorAll('[data-i18n-label]')) {
+    element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+  }
+  document.querySelector('#cube-help').textContent = t(cube ? 'cubeHelp' : 'cubeUnavailable');
+  const { axes: axisLabels, focuses: focusLabels } = translator.locale;
+  document.querySelector('#axis-legend').innerHTML = axes.map(({ key, color, symbol }) => (
+    `<li><span class="axis-key" style="--axis:${color}">${symbol}</span>${axisLabels[key]}</li>`
+  )).join('');
+  filters.innerHTML = ['todos', ...focuses].map(id => (
+    `<button type="button" class="filter-button" data-filter="${id}">${focusLabels[id]}</button>`
+  )).join('');
+  render();
+}
+
+languagePicker.addEventListener('change', () => {
+  const url = new URL(location.href);
+  const tag = resolveLanguage(languagePicker.value);
+  url.searchParams.set('lang', tag);
+  history.replaceState(history.state, '', url);
+  changeLanguage(tag);
+});
 
 function ranges(bounds, color) {
-  return `<div class="range-grid">${axes.map(({ key, label }) => {
+  return `<div class="range-grid">${axes.map(({ key }) => {
     const [start, end] = bounds[key];
     return `<div class="range">
-      <h3>${label}</h3>
+      <h3>${translator.locale.axes[key]}</h3>
       <div class="range-track" aria-hidden="true"><span class="range-fill" style="--start:${start}%;--size:${end - start}%;--range-color:${color}"></span></div>
-      <div class="range-values"><span>${start}–${end}</span><span>de 100</span></div>
+      <div class="range-values"><span><bdi>${translator.number(start)}–${translator.number(end)}</bdi></span><span>${t('rangeTotal', { max: translator.number(100) })}</span></div>
     </div>`;
   }).join('')}</div>`;
 }
 
 function properties(region) {
-  const entries = Object.entries(region.properties);
-  return `<details class="region-properties"><summary>Propriedades complementares</summary><dl>${entries.map(([name, value]) => (
-    `<dt>${name}</dt><dd>${value}</dd>`
+  const values = regionCopy(region).properties;
+  return `<details class="region-properties"><summary>${t('properties')}</summary><dl>${region.properties.map(key => (
+    `<dt>${translator.locale.properties[key]}</dt><dd>${values[key]}</dd>`
   )).join('')}</dl></details>`;
 }
 
@@ -66,27 +104,28 @@ function detailHeader(label, title, action = '') {
 function renderDetails(selected, restoreFocus) {
   const [first, second] = selected;
   const restore = restoreFocus && details.contains(document.activeElement);
+  const compareButton = text => `<button class="action-button" data-compare type="button">${text}</button>`;
   if (comparing && second) {
     const overlap = intersect(first.bounds, second.bounds);
     details.innerHTML = `
-      ${detailHeader('Comparação', 'Regiões lado a lado', '<button class="action-button" data-compare type="button">Encerrar comparação</button>')}
-      <p class="detail-copy">Faixas ilustrativas na mesma escala. Selecione outro arranjo para trocar a segunda região.</p>
+      ${detailHeader(t('comparison'), t('sideBySide'), compareButton(t('endCompare')))}
+      <p class="detail-copy">${t('comparisonCopy')}</p>
       <div class="comparison-grid">${selected.map(region => (
-        `<article class="comparison-item"><h3><span class="region-dot" style="--hue:${region.color};display:inline-block;margin:0 .4rem 0 0" aria-hidden="true"></span>${region.name}</h3>${ranges(region.bounds, region.color)}${properties(region)}</article>`
+        `<article class="comparison-item"><h3><span class="region-dot comparison-dot" style="--hue:${region.color}" aria-hidden="true"></span>${regionCopy(region).name}</h3>${ranges(region.bounds, region.color)}${properties(region)}</article>`
       )).join('')}</div>
-      <div class="overlap"><h3>Faixas em comum</h3>${overlap
-        ? `<p>As regiões se encontram nos intervalos abaixo, inclusive nos limites.</p>${ranges(overlap, '#a78abf')}`
-        : '<p>As regiões ficam separadas em pelo menos um dos três eixos.</p>'}</div>`;
+      <div class="overlap"><h3>${t('overlap')}</h3>${overlap
+        ? `<p>${t('overlapCopy')}</p>${ranges(overlap, '#a78abf')}`
+        : `<p>${t('separateCopy')}</p>`}</div>`;
   } else if (first) {
-    const action = comparing ? 'Encerrar comparação' : 'Comparar arranjos';
+    const copy = regionCopy(first);
     details.innerHTML = `
-      ${detailHeader(comparing ? 'Comparação' : 'Região selecionada', first.name, `<button class="action-button" data-compare type="button">${action}</button>`)}
-      <p class="detail-copy">${comparing ? 'Selecione outro arranjo no catálogo ou no cubo para comparar.' : first.description}</p>
+      ${detailHeader(t(comparing ? 'comparison' : 'selected'), copy.name, compareButton(t(comparing ? 'endCompare' : 'compare')))}
+      <p class="detail-copy">${comparing ? t('pickSecond') : copy.description}</p>
       ${ranges(first.bounds, first.color)}${properties(first)}`;
   } else {
     details.innerHTML = `
-      ${detailHeader('Guia de leitura', 'Regiões sobrepostas')}
-      <p class="detail-copy">Cada cor representa um arranjo. Selecione uma região para ver suas faixas nos três eixos e compará-las com outro arranjo. A escala de 0 a 100 é ilustrativa.</p>`;
+      ${detailHeader(t('readingGuide'), t('overlapTitle'))}
+      <p class="detail-copy">${t('overviewCopy')}</p>`;
   }
   if (restore) details.querySelector('[data-compare]')?.focus();
 }
@@ -95,23 +134,25 @@ function render({ restoreDetailFocus = false } = {}) {
   const matches = filterRegions(regions, focus);
   const selected = selection.map(id => byId.get(id));
   const focusedRegion = list.contains(document.activeElement) ? document.activeElement.dataset.region : null;
-  count.textContent = `${matches.length} ${matches.length === 1 ? 'arranjo' : 'arranjos'}`;
+  count.textContent = translator.count(matches.length);
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === focus));
   }
   list.innerHTML = matches.map(region => {
     const index = selection.indexOf(region.id);
-    const indicator = comparing ? index + 1 : '✓';
+    const indicator = comparing ? translator.number(index + 1) : '✓';
+    const { name, short } = regionCopy(region);
     return `<li><button class="region-button" type="button" data-region="${region.id}" aria-pressed="${index >= 0}" style="--hue:${region.color}">
       <span class="region-dot" aria-hidden="true"></span>
-      <span><span class="region-name">${region.name}</span><span class="region-short">${region.short}</span></span>
+      <span><span class="region-name">${name}</span><span class="region-short">${short}</span></span>
       <span class="region-indicator" aria-hidden="true">${index >= 0 ? indicator : ''}</span>
     </button></li>`;
   }).join('');
   if (focusedRegion) list.querySelector(`[data-region="${focusedRegion}"]`)?.focus({ preventScroll: true });
   overview.disabled = !selection.length;
   stageDetail.hidden = !selected.length;
-  stageDetail.textContent = selected.length === 2 ? 'Ver comparação' : (selected[0] ? `Ver ficha de ${selected[0].name}` : '');
+  if (selected.length === 2) stageDetail.textContent = t('comparisonLink');
+  if (selected.length === 1) stageDetail.textContent = t('detailsLink', { name: regionCopy(selected[0]).name });
   const displayed = !selected.length || (comparing && selected.length === 1) ? matches : selected;
   cube?.setVolumes(displayed.map(region => ({ region, selected: selection.includes(region.id) })));
   renderDetails(selected, restoreDetailFocus);
@@ -127,10 +168,11 @@ function select(id) {
   }
   render();
   if (selection.length === 2) {
-    announcement.textContent = `Comparação entre ${selection.map(key => byId.get(key).name).join(' e ')}.`;
+    const [first, second] = selection.map(id => regionCopy(byId.get(id)).name);
+    announcement.textContent = t('compareStatus', { first, second });
   } else {
-    const name = byId.get(selection[0]).name;
-    announcement.textContent = comparing ? `${name}. Selecione um segundo arranjo.` : `Região selecionada. ${name}.`;
+    const name = regionCopy(byId.get(selection[0])).name;
+    announcement.textContent = t(comparing ? 'secondStatus' : 'selectedStatus', { name });
   }
 }
 
@@ -142,7 +184,7 @@ filters.addEventListener('click', event => {
   selection = visibleSelection(selection, matches);
   if (!selection.length) comparing = false;
   render();
-  announcement.textContent = `${matches.length} arranjos no filtro ${button.textContent}.`;
+  announcement.textContent = t('filterStatus', { filter: button.textContent, count: translator.count(matches.length) });
 });
 
 list.addEventListener('click', event => {
@@ -155,7 +197,7 @@ overview.addEventListener('click', () => {
   comparing = false;
   render();
   filters.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
-  announcement.textContent = 'Todas as regiões do filtro estão visíveis.';
+  announcement.textContent = t('overviewStatus');
 });
 
 details.addEventListener('click', event => {
@@ -163,7 +205,7 @@ details.addEventListener('click', event => {
   comparing = !comparing;
   if (!comparing) selection = selection.slice(0, 1);
   render({ restoreDetailFocus: true });
-  announcement.textContent = comparing ? 'Selecione um segundo arranjo para comparar.' : 'Comparação encerrada.';
+  announcement.textContent = t(comparing ? 'pickSecond' : 'compareEnded');
 });
 
 for (const button of orbitButtons) {
@@ -174,7 +216,7 @@ for (const button of zoomButtons) {
 }
 reset.addEventListener('click', () => {
   cube?.reset();
-  announcement.textContent = 'Vista inicial restaurada.';
+  announcement.textContent = t('resetStatus');
 });
 canvas.addEventListener('keydown', event => {
   const direction = orbit[event.key.replace('Arrow', '').toLowerCase()];
@@ -202,6 +244,6 @@ updateNavigation();
 
 if (!cube) {
   for (const button of [reset, ...orbitButtons, ...zoomButtons]) button.disabled = true;
-  document.querySelector('#cube-help').textContent = 'O cubo está indisponível neste navegador. As regiões e faixas podem ser exploradas pelo catálogo.';
 }
-render();
+changeLanguage(resolveLanguage(new URLSearchParams(location.search).get('lang')));
+languagePicker.hidden = false;

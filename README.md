@@ -1,6 +1,6 @@
-# Relational Atlas · v0.1
+# Relational Atlas · v0.2
 
-Atlas interativo em português brasileiro para explorar e comparar arranjos relacionais. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
+Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
 **Endereço do GitHub Pages:** [saulodias.github.io/relational-atlas](https://saulodias.github.io/relational-atlas/).
 
@@ -11,6 +11,7 @@ Atlas interativo em português brasileiro para explorar e comparar arranjos rela
 - Use **Comparar arranjos** e escolha uma segunda região. O painel mostra as duas faixas e a interseção nos três eixos.
 - Use **Ver regiões do filtro** para voltar à vista geral. **Redefinir vista** restaura a orientação e o zoom.
 - Pelo teclado, use Tab para chegar aos controles, Enter ou Espaço para ativá-los e as setas para girar o cubo em foco. Home restaura a vista.
+- Selecione o idioma no cabeçalho. A troca preserva a exploração em andamento e o idioma escolhido fica na URL para compartilhamento. [Português](https://saulodias.github.io/relational-atlas/?lang=pt-BR) · [English](https://saulodias.github.io/relational-atlas/?lang=en) · [Español](https://saulodias.github.io/relational-atlas/?lang=es)
 
 ## Execução local
 
@@ -30,11 +31,14 @@ node --test
 
 ## Estrutura
 
-- `src/catalog.mjs` define eixos, filtros, faixas e propriedades.
+- `src/catalog.mjs` define identificadores, eixos, filtros, faixas e propriedades.
+- `src/locales/` contém os textos da interface e das fichas por idioma. `src/i18n.mjs` registra os idiomas e formata os textos.
 - `src/model.mjs` contém funções puras para filtrar, selecionar e calcular interseções.
 - `src/geometry.mjs` e `src/cube.mjs` implementam a projeção e as interações com o Canvas. O renderizador recebe as regiões visíveis e informa a seleção por identificador.
 - `src/app.mjs` integra o catálogo, o cubo e o painel sem incorporar regras de classificação ao renderizador.
-- `tests/` cobre o catálogo, a comparação e a geometria. O GitHub Actions executa a mesma suíte.
+- `tests/` cobre o catálogo, a comparação, a geometria e a cobertura dos idiomas. O GitHub Actions executa a mesma suíte.
+
+Para incluir um idioma, adicione seu módulo em `src/locales/`, registre-o em `src/i18n.mjs` e execute os testes de cobertura. Revise as acepções dos rótulos com falantes do idioma. A síntese metodológica da página está traduzida. A metodologia completa e as referências comentadas estão em português.
 
 ## Publicação
 

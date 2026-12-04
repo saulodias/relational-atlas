@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.2.0
+
+- Interface, fichas do catálogo, comparações e síntese metodológica em português brasileiro, inglês e espanhol.
+- Seletor de idioma com URL compartilhável e troca durante a exploração.
+- Textos localizados em módulos independentes do catálogo, com testes de cobertura de chaves e campos.
+
 ## 0.1.0
 
 - Explorador tridimensional com seleção por toque, rotação, zoom, restauração de vista e controles de teclado.
