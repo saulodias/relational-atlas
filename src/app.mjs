@@ -140,7 +140,8 @@ function render({ restoreDetailFocus = false } = {}) {
   }
   list.innerHTML = matches.map(region => {
     const index = selection.indexOf(region.id);
-    const indicator = comparing ? translator.number(index + 1) : '✓';
+    const indicator = comparing ? translator.number(index + 1) :
+      '<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#check"></use></svg>';
     const { name, short } = regionCopy(region);
     return `<li><button class="region-button" type="button" data-region="${region.id}" aria-pressed="${index >= 0}" style="--hue:${region.color}">
       <span class="region-dot" aria-hidden="true"></span>
@@ -246,4 +247,4 @@ if (!cube) {
   for (const button of [reset, ...orbitButtons, ...zoomButtons]) button.disabled = true;
 }
 changeLanguage(resolveLanguage(new URLSearchParams(location.search).get('lang')));
-languagePicker.hidden = false;
+document.querySelector('#language-control').hidden = false;

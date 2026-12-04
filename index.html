@@ -22,7 +22,11 @@
         <a href="#catalogo" data-i18n="catalog">Catálogo</a>
         <a href="#metodologia" data-i18n="methodology">Metodologia</a>
       </nav>
-      <select class="language-picker" id="language" aria-label="Idioma" data-i18n-label="language" hidden></select>
+      <div class="language-control" id="language-control" hidden>
+        <svg class="ui-icon language-globe" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#globe"></use></svg>
+        <select class="language-picker" id="language" aria-label="Idioma" data-i18n-label="language"></select>
+        <svg class="ui-icon language-chevron" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#chevron-down"></use></svg>
+      </div>
     </div>
   </header>
 
@@ -45,7 +49,10 @@
           <div id="filters" class="filter-list"></div>
         </fieldset>
         <ul id="region-list" class="region-list"></ul>
-        <button class="overview-button" id="overview" type="button"><span class="overview-icon" aria-hidden="true">⊞</span> <span data-i18n="overview">Ver regiões do filtro</span></button>
+        <button class="overview-button" id="overview" type="button">
+          <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#grid-2x2"></use></svg>
+          <span data-i18n="overview">Ver regiões do filtro</span>
+        </button>
       </aside>
 
       <section class="workspace" aria-labelledby="cube-title">
@@ -55,19 +62,34 @@
               <p class="stage-kicker"><span class="signal" aria-hidden="true"></span> <span data-i18n="view3d">Visualização 3D</span></p>
               <h2 id="cube-title" data-i18n="cubeTitle">Espaço relacional</h2>
             </div>
-            <button class="stage-button reset-button" id="reset-view" type="button"><span aria-hidden="true">↺</span> <span class="reset-label" data-i18n="reset">Redefinir vista</span></button>
+            <button class="stage-button reset-button" id="reset-view" type="button">
+              <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#rotate-ccw"></use></svg>
+              <span class="reset-label" data-i18n="reset">Redefinir vista</span>
+            </button>
           </div>
           <div class="viewport">
             <canvas id="cube" tabindex="0" role="img" aria-label="Cubo com regiões de arranjos relacionais" data-i18n-label="cubeLabel" aria-describedby="cube-help axis-legend"></canvas>
             <div class="orbit-controls" role="group" aria-label="Controles de rotação" data-i18n-label="rotate">
-              <button class="stage-button" type="button" data-orbit="left" aria-label="Girar para a esquerda" data-i18n-label="left">←</button>
-              <button class="stage-button" type="button" data-orbit="up" aria-label="Girar para cima" data-i18n-label="up">↑</button>
-              <button class="stage-button" type="button" data-orbit="down" aria-label="Girar para baixo" data-i18n-label="down">↓</button>
-              <button class="stage-button" type="button" data-orbit="right" aria-label="Girar para a direita" data-i18n-label="right">→</button>
+              <button class="stage-button" type="button" data-orbit="left" aria-label="Girar para a esquerda" data-i18n-label="left">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-left"></use></svg>
+              </button>
+              <button class="stage-button" type="button" data-orbit="up" aria-label="Girar para cima" data-i18n-label="up">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-up"></use></svg>
+              </button>
+              <button class="stage-button" type="button" data-orbit="down" aria-label="Girar para baixo" data-i18n-label="down">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-down"></use></svg>
+              </button>
+              <button class="stage-button" type="button" data-orbit="right" aria-label="Girar para a direita" data-i18n-label="right">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-right"></use></svg>
+              </button>
             </div>
             <div class="zoom-controls" role="group" aria-label="Controles de zoom" data-i18n-label="zoom">
-              <button class="stage-button" type="button" data-zoom="-1" aria-label="Diminuir zoom" data-i18n-label="zoomOut">−</button>
-              <button class="stage-button" type="button" data-zoom="1" aria-label="Aumentar zoom" data-i18n-label="zoomIn">+</button>
+              <button class="stage-button" type="button" data-zoom="-1" aria-label="Diminuir zoom" data-i18n-label="zoomOut">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#minus"></use></svg>
+              </button>
+              <button class="stage-button" type="button" data-zoom="1" aria-label="Aumentar zoom" data-i18n-label="zoomIn">
+                <svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#plus"></use></svg>
+              </button>
             </div>
           </div>
           <div class="stage-footer">
@@ -101,7 +123,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.2</span></span><a href="https://github.com/saulodias/relational-atlas" data-i18n="github">Código no GitHub</a></div>
+    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.2.1</span></span><a href="https://github.com/saulodias/relational-atlas" data-i18n="github">Código no GitHub</a></div>
   </footer>
   <noscript><p class="noscript">Ative o JavaScript para explorar as regiões interativas. A metodologia pode ser lida sem JavaScript.</p></noscript>
 </body>

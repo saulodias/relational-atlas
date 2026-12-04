@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.2.1
+
+- Ícones Lucide locais nos controles do cubo, do catálogo e do seletor de idiomas.
+- Controles de rotação e zoom com área de toque ampliada nas telas que comportam o grupo de botões.
+
 ## 0.2.0
 
 - Interface, fichas do catálogo, comparações e síntese metodológica em português brasileiro, inglês e espanhol.
