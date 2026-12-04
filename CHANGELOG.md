@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.2.2
+
+- Corrigido o tamanho dos ícones quando o navegador carrega a página com uma folha de estilos em cache.
+- A página solicita CSS e JavaScript com URLs versionadas.
+
 ## 0.2.1
 
 - Ícones Lucide locais nos controles do cubo, do catálogo e do seletor de idiomas.

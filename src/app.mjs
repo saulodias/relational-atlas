@@ -141,7 +141,7 @@ function render({ restoreDetailFocus = false } = {}) {
   list.innerHTML = matches.map(region => {
     const index = selection.indexOf(region.id);
     const indicator = comparing ? translator.number(index + 1) :
-      '<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#check"></use></svg>';
+      '<svg class="ui-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#check"></use></svg>';
     const { name, short } = regionCopy(region);
     return `<li><button class="region-button" type="button" data-region="${region.id}" aria-pressed="${index >= 0}" style="--hue:${region.color}">
       <span class="region-dot" aria-hidden="true"></span>

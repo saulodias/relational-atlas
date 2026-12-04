@@ -1,4 +1,4 @@
-# Relational Atlas · v0.2.1
+# Relational Atlas · v0.2.2
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
@@ -45,6 +45,8 @@ Para incluir um idioma, adicione seu módulo em `src/locales/`, registre-o em `s
 A interface adota o estilo de um atlas editorial para um público geral. A tipografia diferencia títulos e controles, a superfície clara enquadra o cubo escuro e a cor ajuda a identificar eixos e regiões. Rótulos e estados de seleção acompanham as cores.
 
 Os controles usam ícones Lucide de contorno fino, com nomes acessíveis e texto visível nas ações menos óbvias. O subconjunto fica em `assets/icons.svg`, servido junto da página e reaproveitado com `<use>`. Consulte a [biblioteca Lucide](https://lucide.dev/icons/) e os [avisos de licença incluídos](assets/LUCIDE-LICENSE.txt).
+
+Mantenha dimensões e traço nos elementos SVG para que os controles funcionem com uma versão anterior da folha de estilos em cache. Ao publicar uma versão, atualize o parâmetro `v` nas URLs de CSS e do módulo principal em `index.html`.
 
 ## Publicação
 
