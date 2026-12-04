@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.3.9
+
+- O conteúdo da camada anterior permanece legível por mais tempo e desaparece de forma mais gradual durante a sobreposição.
+
 ## 0.3.8
 
 - O conteúdo da camada anterior desaparece gradualmente enquanto a próxima entra. O fundo permanece visível durante a sobreposição.

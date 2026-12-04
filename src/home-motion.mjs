@@ -4,6 +4,8 @@ const [intro, map] = layers;
 const mapView = map.querySelector('.viewport');
 const reading = stack.querySelector('.home-reading');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const arrivalRange = { start: .98, end: .79 };
+const departureRange = { start: .78, end: .32 };
 let frame = 0;
 
 function measure(layer) {
@@ -25,15 +27,15 @@ function ease(value) {
   return progress * progress * (3 - 2 * progress);
 }
 
-function arrival(top, height, remaining) {
-  // Complete the fade near the bottom edge, even on a short page.
-  const start = height * .98;
-  const end = Math.max(height * .79, top - remaining);
+function fadeProgress(top, height, remaining, range) {
+  const start = height * range.start;
+  // Complete the fade even if the next layer cannot reach the target position.
+  const end = Math.max(height * range.end, top - remaining);
   return remaining <= 0 ? 1 : ease((start - top) / Math.max(1, start - end));
 }
 
-function fadeContent(layer, nextArrival) {
-  const opacity = 1 - nextArrival;
+function fadeContent(layer, progress) {
+  const opacity = 1 - progress;
   layer.style.setProperty('--content-opacity', opacity);
   layer.style.setProperty('--content-pointer-events', opacity > .08 ? 'auto' : 'none');
 }
@@ -50,16 +52,16 @@ function updateMotion() {
   const readingBounds = reading.getBoundingClientRect();
   const mapDepth = ease((height - mapBounds.top) / (height + mapBounds.height));
   const readingDepth = ease((height - readingBounds.top) / (height + readingBounds.height));
-  const mapArrival = arrival(mapTop, height, remaining);
-  const readingArrival = arrival(readingBounds.top, height, remaining);
+  const mapArrival = fadeProgress(mapTop, height, remaining, arrivalRange);
+  const readingArrival = fadeProgress(readingBounds.top, height, remaining, arrivalRange);
 
   intro.style.setProperty('--contour-depth', mapDepth);
   mapView.style.setProperty('--map-depth', mapDepth);
   map.style.setProperty('--arrival', mapArrival);
   reading.style.setProperty('--contour-depth', readingDepth);
   reading.style.setProperty('--arrival', readingArrival);
-  fadeContent(intro, mapArrival);
-  fadeContent(map, readingArrival);
+  fadeContent(intro, fadeProgress(mapTop, height, remaining, departureRange));
+  fadeContent(map, fadeProgress(readingBounds.top, height, remaining, departureRange));
 }
 
 function scheduleMotion() {
