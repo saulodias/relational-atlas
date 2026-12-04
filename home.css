@@ -9,24 +9,34 @@
 .home-page .site-footer { background: var(--reading-base); }
 
 .home-layer {
+  --layer-fade: 0px;
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse 85% 32rem at 95% 13rem, var(--layer-wash), transparent), var(--layer-base);
+}
+
+.home-layer::before,
+.home-layer::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
 }
 
 .home-layer::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto;
+  background: radial-gradient(ellipse 85% 32rem at 95% 13rem, var(--layer-wash), transparent), var(--layer-base);
+  mask-image: linear-gradient(transparent, #000 var(--layer-fade));
+}
+
+.home-layer::after {
+  inset-block-end: auto;
   block-size: min(100%, 46rem);
-  border-radius: inherit;
   background: repeating-radial-gradient(
-    ellipse 82% 82% at 100% 40%, transparent 0 18px, #58457219 19px, transparent 20px 28px
+    ellipse 82% 82% at 100% 40%, transparent 0 18px, #58457214 19px, transparent 20px 28px
   );
-  mask-image: linear-gradient(105deg, transparent 27%, #000 100%), linear-gradient(#000 65%, transparent);
+  mask-image: linear-gradient(105deg, transparent 27%, #000 100%),
+    linear-gradient(transparent, #000 var(--layer-fade), #000 65%, transparent);
   mask-composite: intersect;
-  content: "";
-  pointer-events: none;
 }
 
 .home-opening {
@@ -41,7 +51,7 @@
   --layer-base: #f1eafb;
   --layer-wash: #d9c9f5;
   z-index: 1;
-  padding-block: clamp(1.4rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+  padding-block: calc(var(--layer-fade) + clamp(1.15rem, 2.5vw, 2.1rem)) clamp(2.5rem, 6vw, 5rem);
 }
 
 .home-page .home-section-title {
@@ -68,15 +78,16 @@
 
 .home-explorer .stage {
   border: 0;
-  border-radius: 1.35rem;
-  box-shadow: 0 1.35rem 2.75rem -1.5rem #31234866;
+  box-shadow: 0 1.15rem 2.5rem -1.5rem #3123484d;
 }
+
+.home-explorer :is(.stage, .viewport) { border-radius: 0; }
 
 .home-reading {
   --layer-base: var(--reading-base);
   --layer-wash: #c7e5d7;
   z-index: 2;
-  padding-block: clamp(1.7rem, 5vw, 4rem) clamp(2rem, 4vw, 4rem);
+  padding-block: calc(var(--layer-fade) + clamp(1.15rem, 2.5vw, 2.1rem)) clamp(2rem, 4vw, 4rem);
 }
 
 .home-page .methodology {
@@ -109,8 +120,7 @@
   }
 
   .home-stack[data-layered] :is(.home-exploration, .home-reading) {
-    border-radius: clamp(1.2rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.5rem) 0 0;
-    box-shadow: 0 -.7rem 2.5rem #28203f14;
+    --layer-fade: clamp(1.8rem, 6svh, 3.5rem);
   }
 
   /* Keep focused elements in the normal reading order and out from under later layers. */

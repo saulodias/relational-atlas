@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.3.5
+
+- As camadas da página inicial têm cantos retos e um degradê na borda que suaviza a sobreposição durante a rolagem.
+- A moldura do cubo acompanha os cantos retos das camadas.
+
 ## 0.3.4
 
 - O explorador desliza sobre a abertura e a metodologia desliza sobre o explorador. A página usa rolagem nativa e camadas com paletas diferentes.
