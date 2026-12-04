@@ -1,4 +1,4 @@
-# Relational Atlas · v0.3.2
+# Relational Atlas · v0.3.3
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 

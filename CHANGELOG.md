@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.3.3
+
+- As entradas do explorador e da metodologia se desdobram em perspectiva conforme a rolagem. As linhas do fundo acompanham o movimento em outro ritmo.
+
 ## 0.3.2
 
 - A abertura, o explorador e a metodologia compartilham um fundo contínuo que passa de creme a lavanda e verde suave conforme a rolagem.

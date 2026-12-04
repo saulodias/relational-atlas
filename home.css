@@ -29,7 +29,7 @@
   position: absolute;
   z-index: 1;
   inset: -3rem 0;
-  --parallax-travel: 22px;
+  --parallax-travel: 36px;
   background: repeating-radial-gradient(
     ellipse 82% 82% at 100% 40%, transparent 0 18px, #5845721c 19px, transparent 20px 28px
   );
@@ -39,7 +39,32 @@
 .home-page .site-header,
 .home-page .site-footer { border: 0; }
 
-.home-page .intro { padding-block-end: clamp(2.5rem, 5vw, 4rem); }
+.home-page .intro { padding-block-end: clamp(1.2rem, 3vw, 2.5rem); }
+
+.home-fold {
+  --fold-tone: #d7c6f3;
+  perspective: 800px;
+  perspective-origin: center bottom;
+}
+
+.home-fold-leaf {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(4.6rem, 10vw, 6.5rem);
+  padding-block: .65rem;
+  transform-origin: center bottom;
+}
+
+.home-page .home-fold h2 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -.06em;
+}
+
+.home-exploration > .home-fold { margin-block-end: .35rem; }
 
 .home-explorer {
   gap: clamp(1.8rem, 4vw, 3.25rem);
@@ -63,9 +88,15 @@
 }
 
 .home-page .methodology {
-  margin: clamp(3.2rem, 7vw, 6.2rem) auto clamp(2rem, 4vw, 4rem);
+  margin: clamp(2.2rem, 5vw, 4.5rem) auto clamp(2rem, 4vw, 4rem);
   padding-top: 0;
   border: 0;
+  row-gap: .7rem;
+}
+
+.methodology > .home-fold {
+  --fold-tone: #b9dfcd;
+  grid-column: 1 / -1;
 }
 
 .home-page .method-notes { gap: 1.2rem; }
@@ -75,7 +106,7 @@
 }
 
 @media (min-width: 660px) {
-  .home-art { --parallax-travel: 42px; }
+  .home-art { --parallax-travel: 56px; }
 }
 
 @media (min-width: 880px) {
@@ -87,6 +118,28 @@
   .home-surface::after { opacity: var(--green-opacity, 0); }
   .home-art {
     transform: translateY(calc(var(--art-position, -1) * var(--parallax-travel)));
+  }
+
+  .home-fold-leaf {
+    transform: rotateX(calc(var(--fold, 0) * 68deg));
+  }
+
+  .home-fold-leaf::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(180deg, #ffffffa6, var(--fold-tone) 92%);
+    opacity: var(--fold, 0);
+  }
+
+  .home-fold-leaf::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, #32235261, transparent);
+    box-shadow: 0 .3rem .75rem .15rem #32235248;
+    opacity: var(--fold, 0);
   }
 
   @supports (animation-timeline: scroll(root block)) {
