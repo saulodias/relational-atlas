@@ -1,70 +1,55 @@
-.home-page { position: relative; isolation: isolate; }
-
-.home-surface {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 85% 18%, #f8dfd1, transparent 66%), #fff8eb;
-}
-
-.home-surface::before,
-.home-surface::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  opacity: 0;
-}
-
-.home-surface::before {
-  background: radial-gradient(ellipse at 82% 26%, #d9c9f5, transparent 72%), #f2ebfb;
-}
-
-.home-surface::after {
-  background: radial-gradient(ellipse at 82% 64%, #c7e5d7, transparent 73%), #eef7ee;
-}
-
-.home-art {
-  position: absolute;
-  z-index: 1;
-  inset: -3rem 0;
-  --parallax-travel: 36px;
-  background: repeating-radial-gradient(
-    ellipse 82% 82% at 100% 40%, transparent 0 18px, #5845721c 19px, transparent 20px 28px
-  );
-  mask-image: linear-gradient(105deg, transparent 23%, #000 100%);
+.home-page {
+  --opening-base: #fff8eb;
+  --reading-base: #eef7ee;
+  background: var(--opening-base);
 }
 
 .home-page .site-header,
 .home-page .site-footer { border: 0; }
+.home-page .site-footer { background: var(--reading-base); }
 
-.home-page .intro { padding-block-end: clamp(1.2rem, 3vw, 2.5rem); }
-
-.home-fold {
-  --fold-tone: #d7c6f3;
-  perspective: 800px;
-  perspective-origin: center bottom;
+.home-layer {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse 85% 32rem at 95% 13rem, var(--layer-wash), transparent), var(--layer-base);
 }
 
-.home-fold-leaf {
-  position: relative;
-  display: flex;
+.home-layer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  block-size: min(100%, 46rem);
+  border-radius: inherit;
+  background: repeating-radial-gradient(
+    ellipse 82% 82% at 100% 40%, transparent 0 18px, #58457219 19px, transparent 20px 28px
+  );
+  mask-image: linear-gradient(105deg, transparent 27%, #000 100%), linear-gradient(#000 65%, transparent);
+  mask-composite: intersect;
+  content: "";
+  pointer-events: none;
+}
+
+.home-opening {
+  --layer-base: var(--opening-base);
+  --layer-wash: #f8dfd1;
+  display: grid;
   align-items: center;
-  min-height: clamp(4.6rem, 10vw, 6.5rem);
-  padding-block: .65rem;
-  transform-origin: center bottom;
+  min-block-size: 63svh;
 }
 
-.home-page .home-fold h2 {
-  position: relative;
-  margin: 0;
+.home-exploration {
+  --layer-base: #f1eafb;
+  --layer-wash: #d9c9f5;
+  z-index: 1;
+  padding-block: clamp(1.4rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.home-page .home-section-title {
+  margin-block: 0 1rem;
   font-size: clamp(1.85rem, 5vw, 2.9rem);
   line-height: 1.12;
   letter-spacing: -.06em;
 }
-
-.home-exploration > .home-fold { margin-block-end: .35rem; }
 
 .home-explorer {
   gap: clamp(1.8rem, 4vw, 3.25rem);
@@ -87,16 +72,23 @@
   box-shadow: 0 1.35rem 2.75rem -1.5rem #31234866;
 }
 
-.home-page .methodology {
-  margin: clamp(2.2rem, 5vw, 4.5rem) auto clamp(2rem, 4vw, 4rem);
-  padding-top: 0;
-  border: 0;
-  row-gap: .7rem;
+.home-reading {
+  --layer-base: var(--reading-base);
+  --layer-wash: #c7e5d7;
+  z-index: 2;
+  padding-block: clamp(1.7rem, 5vw, 4rem) clamp(2rem, 4vw, 4rem);
 }
 
-.methodology > .home-fold {
-  --fold-tone: #b9dfcd;
+.home-page .methodology {
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  row-gap: .8rem;
+}
+
+.methodology > .home-section-title {
   grid-column: 1 / -1;
+  margin-block-end: .2rem;
 }
 
 .home-page .method-notes { gap: 1.2rem; }
@@ -105,78 +97,25 @@
   border: 0;
 }
 
-@media (min-width: 660px) {
-  .home-art { --parallax-travel: 56px; }
-}
-
 @media (min-width: 880px) {
   .home-explorer { gap: 2rem clamp(2rem, 4vw, 3.5rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .home-surface::before { opacity: var(--violet-opacity, 0); }
-  .home-surface::after { opacity: var(--green-opacity, 0); }
-  .home-art {
-    transform: translateY(calc(var(--art-position, -1) * var(--parallax-travel)));
+  .home-stack[data-layered] [data-pin-layer] {
+    position: sticky;
+    /* Long layers scroll all the way through before the next layer covers them. */
+    top: min(0px, calc(100svh - var(--layer-height)));
   }
 
-  .home-fold-leaf {
-    transform: rotateX(calc(var(--fold, 0) * 68deg));
+  .home-stack[data-layered] :is(.home-exploration, .home-reading) {
+    border-radius: clamp(1.2rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.5rem) 0 0;
+    box-shadow: 0 -.7rem 2.5rem #28203f14;
   }
 
-  .home-fold-leaf::before {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: linear-gradient(180deg, #ffffffa6, var(--fold-tone) 92%);
-    opacity: var(--fold, 0);
+  /* Keep focused elements in the normal reading order and out from under later layers. */
+  .home-stack[data-layered]:has(:focus-visible) [data-pin-layer] {
+    position: relative;
+    top: auto;
   }
-
-  .home-fold-leaf::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    content: "";
-    background: linear-gradient(90deg, transparent, #32235261, transparent);
-    box-shadow: 0 .3rem .75rem .15rem #32235248;
-    opacity: var(--fold, 0);
-  }
-
-  @supports (animation-timeline: scroll(root block)) {
-    .home-surface::before {
-      animation: home-violet-wash 1s linear both;
-      animation-timeline: scroll(root block);
-    }
-    .home-surface::after {
-      animation: home-green-wash 1s linear both;
-      animation-timeline: scroll(root block);
-    }
-    .home-art {
-      animation: home-parallax 1s linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-surface {
-    position: absolute;
-    background: linear-gradient(#fff8eb, #f2ebfb 42%, #d9eee1);
-  }
-  .home-art { display: none; }
-}
-
-@keyframes home-violet-wash {
-  0%, 4% { opacity: 0; }
-  38%, 100% { opacity: 1; }
-}
-
-@keyframes home-green-wash {
-  0%, 62% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes home-parallax {
-  from { transform: translateY(calc(-1 * var(--parallax-travel))); }
-  to { transform: translateY(var(--parallax-travel)); }
 }

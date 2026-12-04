@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.3.4
+
+- O explorador desliza sobre a abertura e a metodologia desliza sobre o explorador. A página usa rolagem nativa e camadas com paletas diferentes.
+
 ## 0.3.3
 
 - As entradas do explorador e da metodologia se desdobram em perspectiva conforme a rolagem. As linhas do fundo acompanham o movimento em outro ritmo.
