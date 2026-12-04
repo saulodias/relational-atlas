@@ -60,7 +60,6 @@ export default {
     references: 'Referências',
     referencesNav: 'Referências',
     skipDocument: 'Ir ao documento',
-    documentLanguage: 'Documento em português brasileiro',
     contents: 'Nesta página',
     readingLoading: 'Carregando documento…',
     readingError: 'O documento não carregou. Atualize a página para tentar novamente.',

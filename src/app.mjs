@@ -1,7 +1,7 @@
 import { axes, focuses, regions } from './catalog.mjs';
 import { createCube } from './cube.mjs?v=0.2.3';
-import { documentHref } from './documents.mjs';
-import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.4';
+import { documentHref } from './documents.mjs?v=0.2.5';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.5';
 import { filterRegions, intersect, toggleComparison, visibleSelection } from './model.mjs';
 
 const filters = document.querySelector('#filters');

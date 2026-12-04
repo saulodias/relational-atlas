@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.2.5
+
+- Metodologia e referências completas em português brasileiro, inglês e espanhol. O idioma pode ser trocado no leitor.
+- Oito referências verificadas nos registros das revistas ou dos arquivos. O subtítulo de Levine et al. foi restaurado, e a data da publicação do conjunto de dados britânico foi distinguida das datas do trabalho de campo.
+
 ## 0.2.4
 
 - Metodologia e referências em páginas de leitura do atlas com sumário e links entre os documentos.

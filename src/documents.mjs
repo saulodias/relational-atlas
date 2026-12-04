@@ -3,8 +3,15 @@ export const documents = {
   referencias: { file: 'REFERENCES.md', label: 'referencesNav' },
 };
 
+export const documentFolders = { 'pt-BR': './', en: './docs/en/', es: './docs/es/' };
+
 export function documentKey(value) {
   return Object.hasOwn(documents, value) ? value : 'metodologia';
+}
+
+export function documentFile(key, language) {
+  const folder = Object.hasOwn(documentFolders, language) ? documentFolders[language] : documentFolders['pt-BR'];
+  return folder + documents[documentKey(key)].file;
 }
 
 export function documentHref(key, language, hash = '') {
@@ -18,20 +25,21 @@ export function explorerHref(language) {
   return `./${query}#explorador`;
 }
 
-export function resolveDocumentLink(href, base, language) {
+export function resolveDocumentLink(href, base, language, key = 'metodologia') {
   if (href.startsWith('#')) return href;
   let url;
   try {
-    url = new URL(href, base);
+    url = new URL(href, new URL(documentFile(key, language), base));
   } catch {
     return null;
   }
   if (!['https:', 'http:'].includes(url.protocol)) return null;
-  for (const [key, { file }] of Object.entries(documents)) {
-    const source = new URL(file, base);
-    if (source.origin === url.origin && source.pathname === url.pathname) {
-      return documentHref(key, language, url.hash);
-    }
+  for (const target of Object.keys(documents)) {
+    const matches = Object.keys(documentFolders).some(tag => {
+      const source = new URL(documentFile(target, tag), base);
+      return source.origin === url.origin && source.pathname === url.pathname;
+    });
+    if (matches) return documentHref(target, language, url.hash);
   }
   if (url.origin === base.origin && /\.md$/i.test(url.pathname)) return null;
   return url.href;
