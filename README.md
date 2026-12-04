@@ -1,0 +1,47 @@
+# Relational Atlas · v0.1
+
+Atlas interativo em português brasileiro para explorar e comparar arranjos relacionais. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
+
+**Endereço do GitHub Pages:** [saulodias.github.io/relational-atlas](https://saulodias.github.io/relational-atlas/).
+
+## Uso
+
+- Arraste o cubo ou use as setas para girar. Use os botões de zoom ou a pinça com dois dedos.
+- Escolha um arranjo no catálogo ou toque em seu volume para ver as faixas. Os filtros agrupam os arranjos pelo foco do rótulo.
+- Use **Comparar arranjos** e escolha uma segunda região. O painel mostra as duas faixas e a interseção nos três eixos.
+- Use **Ver regiões do filtro** para voltar à vista geral. **Redefinir vista** restaura a orientação e o zoom.
+- Pelo teclado, use Tab para chegar aos controles, Enter ou Espaço para ativá-los e as setas para girar o cubo em foco. Home restaura a vista.
+
+## Execução local
+
+Sirva a raiz usando qualquer servidor HTTP estático. Com Python 3 instalado:
+
+```sh
+python -m http.server 8000
+```
+
+Abra [http://localhost:8000](http://localhost:8000/). Os módulos JavaScript são carregados pelo navegador via HTTP. A aplicação usa HTML, CSS e JavaScript nativo e funciona sem instalação de dependências de frontend ou build.
+
+Com Node.js 22 ou superior, execute os testes:
+
+```sh
+node --test
+```
+
+## Estrutura
+
+- `src/catalog.mjs` define eixos, filtros, faixas e propriedades.
+- `src/model.mjs` contém funções puras para filtrar, selecionar e calcular interseções.
+- `src/geometry.mjs` e `src/cube.mjs` implementam a projeção e as interações com o Canvas. O renderizador recebe as regiões visíveis e informa a seleção por identificador.
+- `src/app.mjs` integra o catálogo, o cubo e o painel sem incorporar regras de classificação ao renderizador.
+- `tests/` cobre o catálogo, a comparação e a geometria. O GitHub Actions executa a mesma suíte.
+
+## Publicação
+
+No repositório `saulodias/relational-atlas`, configure **Settings → Pages → Build and deployment → Deploy from a branch**, selecione `main` e `/ (root)`, e salve. O arquivo `.nojekyll` permite publicar os arquivos estáticos diretamente. Os caminhos relativos funcionam sob `/relational-atlas/`. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+## Metodologia e próximos passos
+
+[Metodologia](METHODOLOGY.md) · [Referências](REFERENCES.md) · [Histórico de mudanças](CHANGELOG.md) · [Orientações de contribuição](AGENTS.md)
+
+O explorador funciona localmente no navegador, sem formulários de dados pessoais, cookies ou envio de eventos de interação. A hospedagem recebe as requisições necessárias para servir os arquivos. O questionário previsto para versões futuras deverá funcionar localmente por padrão, sem transmitir respostas íntimas. Depois dele, o roteiro inclui posicionamento e compatibilidade, visualizações alternativas, coleta voluntária, validação dimensional e revisão contínua da taxonomia.

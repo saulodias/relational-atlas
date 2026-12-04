@@ -1,0 +1,50 @@
+# Metodologia · v0.1
+
+## Unidade de análise
+
+A unidade é uma configuração de acordos, experiências e expectativas em um vínculo ou uma rede delimitada, durante um período definido. A descrição sempre depende de quem está dentro do recorte. Uma rede pode conter vínculos com arranjos distintos, e os acordos podem mudar ao longo do tempo. A ferramenta descreve configurações e respeita a autodenominação das pessoas envolvidas.
+
+## Eixos propostos
+
+- **Exclusividade (X)** descreve experiências e vínculos reservados a participantes do acordo. Uma posição mais alta representa reserva em mais dos domínios considerados. Sexualidade, romance e outras formas de intimidade devem ser registrados separadamente antes de testar uma agregação.
+- **Compartilhamento (Y)** descreve a integração da vida cotidiana, dos recursos e das responsabilidades. Uma posição mais alta representa maior compartilhamento desses domínios. Moradia, dinheiro, tempo e cuidado são observações distintas.
+- **Compromisso (Z)** descreve a expectativa mútua de continuidade e as obrigações futuras acordadas. Uma posição mais alta representa expectativas mais definidas de continuidade e obrigações. Duração já transcorrida, intensidade afetiva e restrições externas pedem registros próprios.
+
+Os três eixos servem à versão exploratória. Sua separação, dimensionalidade e comparabilidade entre populações precisam de teste. A escala 0–100 permite desenhar e comparar intervalos na interface. As distâncias e diferenças numéricas têm interpretação geométrica e carecem de calibração empírica.
+
+## Práticas, permissões e preferências
+
+- **Prática** é o que ocorre em uma janela temporal descrita.
+- **Permissão** é o que o acordo admite. Registre separadamente limites implícitos, explícitos, divergentes ou desconhecidos quando houver evidência para essa distinção.
+- **Preferência** é o que alguém deseja; participantes do mesmo acordo podem ter preferências diferentes.
+
+Por exemplo, dois participantes podem acordar abertura sexual, passar um ano sem encontros externos e desejar graus diferentes de abertura. O primeiro dado informa a permissão, o segundo informa a prática e o terceiro informa preferências individuais. A geometria da v0.1 ilustra o espaço descrito pelos rótulos, sem medir esses dados ou classificar respostas.
+
+## Propriedades complementares
+
+Registre transparência (quem recebe quais informações e quando), hierarquia (prioridades formais ou de fato), poder decisório (quem participa e pode vetar), reciprocidade (simetrias e assimetrias), composição (participantes e vínculos) e institucionalização (reconhecimento e formalização). Propriedades podem variar dentro da mesma região e podem se tornar dimensões em modelos futuros, se a evidência sustentar a mudança. Na interface, cada ficha exibe as propriedades pertinentes ao exemplo descrito.
+
+## Faixas e filtros
+
+Cada rótulo é modelado como três intervalos fechados de passo 10 no cubo, usando uma caixa ortogonal. Os limites foram escolhidos para ilustrar a variação plausível das acepções descritas no catálogo e produzir casos de sobreposição, contato e separação. São escolhas editoriais revisáveis. A caixa admite todas as combinações internas mesmo quando algumas são raras ou desconhecidas. Uma classificação futura precisará de regras para combinar observações, tratar inconsistências e representar incerteza.
+
+Os filtros **Acordos** e **Vínculos** indicam o foco com que cada rótulo é apresentado: os primeiros destacam regras de abertura ou exclusividade e os segundos destacam formas de vínculo. Qualquer arranjo pode ter tanto acordos quanto vínculos. O filtro tem função editorial e pode ser revisado conforme o catálogo se amplie.
+
+Na comparação, a interseção usa o maior limite inferior e o menor limite superior por eixo. Se um intervalo comum ficar vazio, as caixas estão separadas. Se os dois limites coincidirem, há contato na fronteira. O painel usa as coordenadas do modelo; um cruzamento aparente na tela pode vir da projeção. Para examinar uma região inteiramente encoberta na projeção, selecione-a no catálogo.
+
+## Registro de ambiguidades e colisões
+
+- **Aberto e swing.** Os termos podem se sobrepor em acordos de abertura sexual. A ficha de swing destaca o contexto combinado da experiência. Neste modelo, compartilham intervalos nos três eixos.
+- **Aberto e poliamor.** “Aberto” pode funcionar como termo guarda-chuva. A ficha usa uma acepção centrada em abertura sexual; a de poliamor destaca a possibilidade de múltiplos vínculos amorosos. Na faixa comum, use a dimensão da intimidade e a descrição do acordo para caracterizar a diferença.
+- **Monogamia e swing.** As faixas de exclusividade se tocam na fronteira 80. O contato resulta dos limites escolhidos e mantém visível a dificuldade de resumir reservas sexuais e românticas numa única coordenada.
+- **Poliamor e parceria queerplatônica.** Uma parceria pode existir em uma rede com múltiplos vínculos, e o acordo de abertura pode ser independente da forma de nomear a parceria. Um rótulo descreve a possibilidade de multiplicidade amorosa e o outro descreve a forma como uma parceria é entendida.
+- **Arranjos com faixas semelhantes.** Duas configurações podem compartilhar coordenadas e divergir em hierarquia, composição ou distribuição de poder. As propriedades complementares preservam parte da diferença.
+- **Escopo do catálogo.** As seis fichas cobrem exemplos com os quais é possível testar a hipótese. Um rótulo novo deve trazer um recorte recorrente e informativo que ainda não possa ser representado com propriedades, variações ou sinônimos documentados.
+
+## Modelos concorrentes e validação
+
+A [bibliografia inicial](REFERENCES.md) oferece pontos de partida, com limites de população e escopo. A próxima revisão deve registrar bases, termos em português e inglês, critérios de inclusão e extração de resultados. Compare ao menos o cubo atual com perfis de múltiplos domínios (exclusividade sexual e romântica separadas), um modelo que discrimine disposição de continuar e restrições à saída, e uma representação de vínculos em rede.
+
+Use entrevistas cognitivas para testar se os itens significam o mesmo para diferentes participantes e contextos brasileiros. Com dados voluntários e suficientes, compare dimensionalidade e invariância de medida, examine dependência entre eixos e avalie estabilidade de agrupamentos por reamostragem ou amostras separadas. Predefina critérios de revisão e documente resultados nulos, ambiguidades e divergências. A validação deve poder manter, dividir, fundir ou descartar eixos independentemente das preferências dos idealizadores.
+
+O questionário previsto deve funcionar localmente por padrão. Uma eventual coleta de pesquisa deverá exigir ação e consentimento separados, minimização dos dados e regras claras de retenção. A v0.1 implementa exploração e comparação.

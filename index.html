@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore como acordos, cotidiano e expectativas de continuidade se combinam em diferentes arranjos relacionais.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Relational Atlas — Explorador de arranjos relacionais</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#explorador">Ir para o explorador</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="Relational Atlas, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        Relational<span class="brand-atlas">Atlas</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a href="#explorador" aria-current="location">Explorador</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#metodologia">Metodologia</a>
+      </nav>
+      <span class="version">v0.1</span>
+    </div>
+  </header>
+
+  <main class="shell" id="inicio">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Atlas de arranjos relacionais</p>
+      <h1 id="page-title">Explore o espaço <em>relacional.</em></h1>
+      <p>Como acordos, rotina e planos de futuro se combinam? Explore e compare diferentes formas de se relacionar em três eixos provisórios.</p>
+    </section>
+
+    <div class="explorer-layout" id="explorador">
+      <aside class="catalog" id="catalogo" aria-labelledby="catalog-title">
+        <div class="catalog-heading">
+          <h2 id="catalog-title">Catálogo</h2>
+          <span class="catalog-count" id="catalog-count"></span>
+        </div>
+        <p class="catalog-intro">Selecione um arranjo para ver sua região no cubo.</p>
+        <fieldset class="filters">
+          <legend>Filtrar por foco do rótulo</legend>
+          <div id="filters" class="filter-list"></div>
+        </fieldset>
+        <ul id="region-list" class="region-list"></ul>
+        <button class="overview-button" id="overview" type="button"><span aria-hidden="true">⊞</span> Ver regiões do filtro</button>
+      </aside>
+
+      <section class="workspace" aria-labelledby="cube-title">
+        <div class="stage">
+          <div class="stage-header">
+            <div>
+              <p class="stage-kicker"><span class="signal" aria-hidden="true"></span> Visualização 3D</p>
+              <h2 id="cube-title">Espaço relacional</h2>
+            </div>
+            <button class="stage-button reset-button" id="reset-view" type="button"><span aria-hidden="true">↺</span> <span class="reset-label">Redefinir vista</span></button>
+          </div>
+          <div class="viewport">
+            <canvas id="cube" tabindex="0" role="img" aria-label="Cubo com regiões de arranjos relacionais" aria-describedby="cube-help axis-legend"></canvas>
+            <div class="orbit-controls" aria-label="Controles de rotação">
+              <button class="stage-button" type="button" data-orbit="left" aria-label="Girar para a esquerda">←</button>
+              <button class="stage-button" type="button" data-orbit="up" aria-label="Girar para cima">↑</button>
+              <button class="stage-button" type="button" data-orbit="down" aria-label="Girar para baixo">↓</button>
+              <button class="stage-button" type="button" data-orbit="right" aria-label="Girar para a direita">→</button>
+            </div>
+            <div class="zoom-controls" aria-label="Controles de zoom">
+              <button class="stage-button" type="button" data-zoom="-1" aria-label="Diminuir zoom">−</button>
+              <button class="stage-button" type="button" data-zoom="1" aria-label="Aumentar zoom">+</button>
+            </div>
+          </div>
+          <div class="stage-footer">
+            <ul class="axis-legend" id="axis-legend" aria-label="Eixos do cubo"></ul>
+            <p class="cube-help" id="cube-help">Arraste ou use as setas para girar. Toque em uma região para selecioná-la.</p>
+            <a class="stage-detail-link" id="stage-detail-link" href="#regioes" hidden></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="inspector" id="regioes" aria-labelledby="detail-title">
+        <div id="details"></div>
+      </section>
+    </div>
+    <p id="announcement" class="sr-only" role="status"></p>
+
+    <section class="methodology" id="metodologia" aria-labelledby="method-title">
+      <div class="method-lead">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Metodologia</p>
+        <h2 id="method-title">Como ler este atlas</h2>
+        <p>Cada volume ilustra uma faixa de acordos e práticas. Um mesmo arranjo pode caber em mais de uma região.</p>
+        <div class="method-links">
+          <a href="./METHODOLOGY.md">Nota metodológica</a>
+          <a href="./REFERENCES.md">Referências</a>
+        </div>
+      </div>
+      <div class="method-notes">
+        <article><h3>Três hipóteses em teste</h3><p>Exclusividade descreve o que fica reservado. Compartilhamento trata de rotina, recursos e responsabilidades. Compromisso descreve expectativas de continuidade e obrigações futuras.</p></article>
+        <article><h3>Práticas, permissões e preferências</h3><p>O que acontece, o que foi acordado e o que alguém deseja são informações distintas. As faixas do atlas descrevem exemplos de configurações, sem avaliar pessoas ou atribuir valor aos arranjos.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.1</span></span><a href="https://github.com/saulodias/relational-atlas">Código no GitHub</a></div>
+  </footer>
+  <noscript><p class="noscript">Ative o JavaScript para explorar as regiões interativas. A metodologia pode ser lida sem JavaScript.</p></noscript>
+</body>
+</html>
