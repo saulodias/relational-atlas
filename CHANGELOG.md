@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.3.10
+
+- Voltar, Pular e Continuar ficam na mesma posição durante todas as perguntas. As alternativas aparecem em superfícies de cantos retos.
+- Círculos graduados acompanham as cinco faixas das perguntas de proporção e contagem. Cada faixa conserva seu rótulo e sua pontuação.
+
 ## 0.3.9
 
 - O conteúdo da camada anterior permanece legível por mais tempo e desaparece de forma mais gradual durante a sobreposição.

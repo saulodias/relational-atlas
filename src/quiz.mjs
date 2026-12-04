@@ -3,12 +3,15 @@ import { createCube } from './cube.mjs?v=0.3.0';
 import { documentHref, explorerHref } from './documents.mjs?v=0.2.5';
 import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.6';
 import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from './quiz-model.mjs?v=0.3.2';
-import en from './quiz-locales/en.mjs?v=0.3.6';
-import es from './quiz-locales/es.mjs?v=0.3.6';
-import ptBR from './quiz-locales/pt-BR.mjs?v=0.3.6';
+import en from './quiz-locales/en.mjs?v=0.3.10';
+import es from './quiz-locales/es.mjs?v=0.3.10';
+import ptBR from './quiz-locales/pt-BR.mjs?v=0.3.10';
 
 const translations = { 'pt-BR': ptBR, en, es };
 const screen = document.querySelector('#quiz-screen');
+const navigation = document.querySelector('#quiz-navigation');
+const nextButton = navigation.querySelector('[data-action="next"]');
+const nextLabel = document.querySelector('#quiz-next-label');
 const picker = document.querySelector('#language');
 const total = questions.length;
 const answers = Object.create(null);
@@ -73,6 +76,17 @@ function renderQuestion(text, atlas) {
   const color = axis?.color ?? '#bca4ff';
   const section = axis ? atlas.locale.axes[axis.key] : text.context;
   const selected = answers[question.id];
+  const isScale = question.options === 'shared' || question.options === 'future';
+  const layout = isScale ? ' quiz-choice-list--scale' : question.options === 'horizon' ? ' quiz-choice-list--horizon' : '';
+  const choices = Object.keys(answerSets[question.options]);
+  const uncertainty = ['unknown', 'notApplicable'];
+  const choice = (answer, level = 0) => `<label class="quiz-option">
+    <input class="sr-only" type="radio" name="quiz-answer" value="${answer}" ${answer === selected ? 'checked' : ''}>
+    ${level ? `<span class="quiz-scale-dot" style="--level:${level}" aria-hidden="true"></span>` : ''}
+    <span class="quiz-option-text">${text.options[answer]}</span>
+    <span class="quiz-choice-check" aria-hidden="true">${icon('check')}</span>
+  </label>`;
+
   screen.innerHTML = `<section class="quiz-question" aria-labelledby="quiz-title" style="--quiz-accent:${color}">
     <div class="quiz-question-meta"><span>${section} · ${text.kinds[question.kind]}</span><span>${progress}</span></div>
     <progress max="${total}" value="${step + 1}" aria-label="${progress}"></progress>
@@ -80,17 +94,13 @@ function renderQuestion(text, atlas) {
     <p id="quiz-help" class="quiz-question-help">${help}</p>
     <fieldset class="quiz-options" aria-describedby="quiz-help">
       <legend class="sr-only">${prompt}</legend>
-      ${Object.keys(answerSets[question.options]).map(answer => `<label class="quiz-option">
-        <input type="radio" name="quiz-answer" value="${answer}" ${answer === selected ? 'checked' : ''}>
-        <span>${text.options[answer]}</span>
-      </label>`).join('')}
+      <div class="quiz-choice-list${layout}">${choices.filter(answer => !uncertainty.includes(answer)).map((answer, index) =>
+        choice(answer, isScale ? index + 1 : 0)).join('')}</div>
+      <div class="quiz-uncertainty">${uncertainty.map(answer => choice(answer)).join('')}</div>
     </fieldset>
-    <div class="quiz-actions">
-      <button type="button" data-action="back" class="quiz-back">${text.back}</button>
-      <button type="button" data-action="skip" class="quiz-skip">${text.skipQuestion}</button>
-      <button type="button" data-action="next" class="quiz-primary" ${!selected ? 'disabled' : ''}>${step === total - 1 ? text.submit : text.next}</button>
-    </div>
   </section>`;
+  nextLabel.textContent = step === total - 1 ? text.submit : text.next;
+  nextButton.disabled = !selected;
 }
 
 function renderContext(text) {
@@ -169,12 +179,14 @@ function render(focusHeading = false) {
   resultCube = null;
   const text = translations[language];
   const atlas = createTranslator(language);
+  document.body.dataset.quizView = view;
+  navigation.hidden = view !== 'question';
   if (view === 'intro') renderIntro(text, atlas);
   if (view === 'question') renderQuestion(text, atlas);
   if (view === 'result') renderResult(text, atlas);
   if (focusHeading) {
     document.querySelector('#quiz-title').focus({ preventScroll: true });
-    screen.scrollIntoView({ block: 'start' });
+    if (view !== 'question') screen.scrollIntoView({ block: 'start' });
   }
 }
 
@@ -203,10 +215,10 @@ screen.addEventListener('change', event => {
   if (view !== 'question' || event.target.name !== 'quiz-answer' ||
       !Object.hasOwn(answerSets[question.options], event.target.value)) return;
   answers[question.id] = event.target.value;
-  screen.querySelector('[data-action="next"]').disabled = false;
+  nextButton.disabled = false;
 });
 
-screen.addEventListener('click', event => {
+document.querySelector('.quiz-main').addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
   if (!button) return;
   switch (button.dataset.action) {
