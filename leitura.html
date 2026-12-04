@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Relational Atlas — Documentação</title>
+  <link rel="stylesheet" href="./styles.css?v=0.2.4">
+  <script type="module" src="./src/reader.mjs?v=0.2.4"></script>
+</head>
+<body>
+  <a class="skip-link" href="#texto" data-i18n="skipDocument">Ir ao documento</a>
+  <a class="skip-link" href="#texto" data-i18n="skipDocument">Ir para o texto</a>
+  <header class="site-header">
+    <div class="shell header-inner reader-header">
+      <a class="brand" href="./#explorador" data-explorer aria-label="Relational Atlas, início" data-i18n-label="home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        Relational<span class="brand-atlas">Atlas</span>
+      </a>
+      <nav aria-label="Navegação principal" data-i18n-label="navigation">
+        <a href="./#explorador" data-explorer>
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#compass"></use></svg>
+          <span data-i18n="explorer">Explorador</span>
+        </a>
+        <a href="./leitura.html?doc=metodologia" data-document="metodologia">
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#book-open"></use></svg>
+          <span data-i18n="methodology">Metodologia</span>
+        </a>
+        <a href="./leitura.html?doc=referencias" data-document="referencias">
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#list-checks"></use></svg>
+          <span data-i18n="referencesNav">Referências</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell reading-layout" id="texto" tabindex="-1">
+    <div class="reading-main">
+      <p class="eyebrow reading-language" data-i18n="documentLanguage" id="document-language" hidden></p>
+      <p class="reading-status" id="reading-status" role="status" hidden></p>
+      <article class="reading-article" id="reading-content" lang="pt-BR" dir="ltr" aria-busy="true"></article>
+      <div class="reading-links" id="reading-links" hidden>
+        <a class="action-button" href="./#explorador" data-explorer data-i18n="returnExplorer">Voltar ao explorador</a>
+        <a class="action-button" id="related-document" href="./leitura.html?doc=referencias">Referências</a>
+      </div>
+    </div>
+    <nav class="reading-toc" id="reading-toc" aria-labelledby="reading-toc-title" hidden>
+      <p id="reading-toc-title" data-i18n="contents">Nesta página</p>
+      <ul id="reading-sections" lang="pt-BR"></ul>
+    </nav>
+    <noscript><p>Ative o JavaScript para ler este documento no atlas.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.2.4</span></span><a href="https://github.com/saulodias/relational-atlas" data-i18n="github">Código no GitHub</a></div>
+  </footer>
+</body>
+</html>

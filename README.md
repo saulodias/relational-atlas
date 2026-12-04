@@ -1,4 +1,4 @@
-# Relational Atlas · v0.2.3
+# Relational Atlas · v0.2.4
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
@@ -38,7 +38,9 @@ node --test
 - `src/app.mjs` integra o catálogo, o cubo e o painel sem incorporar regras de classificação ao renderizador.
 - `tests/` cobre o catálogo, a comparação, a geometria e a cobertura dos idiomas. O GitHub Actions executa a mesma suíte.
 
-Para incluir um idioma, adicione seu módulo em `src/locales/`, registre-o em `src/i18n.mjs` e execute os testes de cobertura. Revise as acepções dos rótulos com falantes do idioma. A síntese metodológica da página está traduzida. A metodologia completa e as referências comentadas estão em português.
+Para incluir um idioma, adicione seu módulo em `src/locales/`, registre-o em `src/i18n.mjs` e execute os testes de cobertura. Revise as acepções dos rótulos com falantes do idioma. A síntese metodológica e a navegação do leitor estão traduzidas. O texto dos documentos está em português.
+
+A aplicação apresenta a metodologia e as referências em `leitura.html` a partir dos arquivos Markdown do repositório. Edite os arquivos de origem para atualizar as páginas. O leitor usa [Marked](https://marked.js.org/) localmente para analisar os arquivos e monta os elementos de texto no navegador. [Licença incluída](assets/vendor/MARKED-LICENSE.txt)
 
 ## Linguagem visual
 

@@ -1,6 +1,7 @@
 import { axes, focuses, regions } from './catalog.mjs';
 import { createCube } from './cube.mjs?v=0.2.3';
-import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.3';
+import { documentHref } from './documents.mjs';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.4';
 import { filterRegions, intersect, toggleComparison, visibleSelection } from './model.mjs';
 
 const filters = document.querySelector('#filters');
@@ -58,6 +59,9 @@ function changeLanguage(tag) {
   }
   for (const element of document.querySelectorAll('[data-i18n-label]')) {
     element.setAttribute('aria-label', t(element.dataset.i18nLabel));
+  }
+  for (const link of document.querySelectorAll('[data-document]')) {
+    link.href = documentHref(link.dataset.document, tag);
   }
   document.querySelector('#cube-help').textContent = t(cube ? 'cubeHelp' : 'cubeUnavailable');
   const { axes: axisLabels, focuses: focusLabels } = translator.locale;
@@ -238,7 +242,7 @@ canvas.addEventListener('keydown', event => {
 
 const navigation = [...document.querySelectorAll('.header-inner nav a')];
 function updateNavigation() {
-  const current = navigation.find(link => link.hash === location.hash) ?? navigation[0];
+  const current = navigation.find(link => link.hash && link.hash === location.hash) ?? navigation[0];
   for (const link of navigation) {
     if (link === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

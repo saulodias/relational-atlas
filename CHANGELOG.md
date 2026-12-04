@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.2.4
+
+- Metodologia e referências em páginas de leitura do atlas com sumário e links entre os documentos.
+- Renderização dos arquivos Markdown no navegador, mantendo a aparência do atlas e a navegação no idioma escolhido.
+
 ## 0.2.3
 
 - Ícones de contexto na navegação, nos filtros, na comparação e na síntese metodológica.

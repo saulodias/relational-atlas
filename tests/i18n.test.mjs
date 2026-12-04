@@ -5,8 +5,8 @@ import { axes, focuses, regions } from '../src/catalog.mjs';
 import { createTranslator, defaultLanguage, locales, resolveLanguage } from '../src/i18n.mjs';
 
 const fallback = locales[defaultLanguage];
-const template = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const templateKeys = [...template.matchAll(/data-i18n(?:-label)?="(\w+)"/g)].map(match => match[1]);
+const templates = ['../index.html', '../leitura.html'].map(path => readFileSync(new URL(path, import.meta.url), 'utf8'));
+const templateKeys = [...templates.join('').matchAll(/data-i18n(?:-label)?="(\w+)"/g)].map(match => match[1]);
 const tokens = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 
 for (const [tag, locale] of Object.entries(locales)) {
