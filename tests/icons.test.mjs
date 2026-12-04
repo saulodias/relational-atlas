@@ -17,8 +17,8 @@ test('os ícones têm dimensões e traço mesmo sem a folha de estilos', () => {
     assert.ok(width > 0 && width <= 24 && height === width, icon);
     assert.match(icon, /\bfill="none"/);
     assert.match(icon, /\bstroke="currentColor"/);
-    const id = contents.match(/\bhref="\.\/assets\/icons\.svg#([^"]+)"/)?.[1];
-    assert.ok(ids.has(id), icon);
+    const id = contents.match(/\bhref="\.\/assets\/icons\.svg\?v=[\d.]+#([^"]+)"/)?.[1];
+    assert.ok(id === '${name}' || ids.has(id), icon);
   }
 });
 
@@ -27,4 +27,5 @@ test('as URLs das dependências de entrada usam a versão da página', () => {
   assert.ok(version);
   assert.ok(page.includes(`href="./styles.css?v=${version}"`));
   assert.ok(page.includes(`src="./src/app.mjs?v=${version}"`));
+  assert.ok(page.includes(`href="./assets/icons.svg?v=${version}#`));
 });

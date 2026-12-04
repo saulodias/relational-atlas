@@ -20,7 +20,7 @@ export function makeCamera({ yaw, pitch, zoom }, width, height) {
   const sinYaw = Math.sin(yaw);
   const cosPitch = Math.cos(pitch);
   const sinPitch = Math.sin(pitch);
-  const scale = Math.min((width - 34) * .62, (height - 78) * .68) * zoom;
+  const scale = Math.min((width - 34) * .62, (height - 48) * .68) * zoom;
   const depth = ([x, y, z]) => (z * cosYaw - x * sinYaw) * cosPitch + y * sinPitch;
   const project = ([x, y, z]) => {
     const a = x - .5;
@@ -29,7 +29,7 @@ export function makeCamera({ yaw, pitch, zoom }, width, height) {
     const rotatedDepth = c * cosYaw - a * sinYaw;
     return {
       x: width / 2 + (a * cosYaw + c * sinYaw) * scale,
-      y: (height - 41) / 2 - (b * cosPitch - rotatedDepth * sinPitch) * scale,
+      y: (height - 8) / 2 - (b * cosPitch - rotatedDepth * sinPitch) * scale,
       depth: depth([a, b, c]),
     };
   };

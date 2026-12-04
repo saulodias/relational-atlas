@@ -6,8 +6,8 @@
   <meta name="description" content="Explore como acordos, cotidiano e expectativas de continuidade se combinam em diferentes arranjos relacionais.">
   <meta name="theme-color" content="#f8f7f3">
   <title>Relational Atlas — Explorador de arranjos relacionais</title>
-  <link rel="stylesheet" href="./styles.css?v=0.2.2">
-  <script type="module" src="./src/app.mjs?v=0.2.2"></script>
+  <link rel="stylesheet" href="./styles.css?v=0.2.3">
+  <script type="module" src="./src/app.mjs?v=0.2.3"></script>
 </head>
 <body>
   <a class="skip-link" href="#explorador" data-i18n="skip">Ir para o explorador</a>
@@ -18,14 +18,23 @@
         Relational<span class="brand-atlas">Atlas</span>
       </a>
       <nav aria-label="Navegação principal" data-i18n-label="navigation">
-        <a href="#explorador" aria-current="location" data-i18n="explorer">Explorador</a>
-        <a href="#catalogo" data-i18n="catalog">Catálogo</a>
-        <a href="#metodologia" data-i18n="methodology">Metodologia</a>
+        <a href="#explorador" aria-current="location">
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#compass"></use></svg>
+          <span data-i18n="explorer">Explorador</span>
+        </a>
+        <a href="#catalogo">
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#layers"></use></svg>
+          <span data-i18n="catalog">Catálogo</span>
+        </a>
+        <a href="#metodologia">
+          <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#book-open"></use></svg>
+          <span data-i18n="methodology">Metodologia</span>
+        </a>
       </nav>
       <div class="language-control" id="language-control" hidden>
-        <svg class="ui-icon language-globe" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#globe"></use></svg>
+        <svg class="ui-icon language-globe" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#globe"></use></svg>
         <select class="language-picker" id="language" aria-label="Idioma" data-i18n-label="language"></select>
-        <svg class="ui-icon language-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#chevron-down"></use></svg>
+        <svg class="ui-icon language-chevron" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#chevron-down"></use></svg>
       </div>
     </div>
   </header>
@@ -34,7 +43,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow"><span class="signal" aria-hidden="true"></span> <span data-i18n="introLabel">Atlas de arranjos relacionais</span></p>
       <h1 id="page-title"><span data-i18n="introTitle">Explore o espaço</span> <em data-i18n="introEmphasis">relacional.</em></h1>
-      <p data-i18n="introCopy">Como acordos, rotina e planos de futuro se combinam? Explore e compare diferentes formas de se relacionar em três eixos provisórios.</p>
+      <p data-i18n="introCopy">Compare formas de se relacionar em três eixos provisórios.</p>
     </section>
 
     <div class="explorer-layout" id="explorador">
@@ -43,14 +52,16 @@
           <h2 id="catalog-title" data-i18n="catalog">Catálogo</h2>
           <span class="catalog-count" id="catalog-count"></span>
         </div>
-        <p class="catalog-intro" data-i18n="catalogHelp">Selecione um arranjo para ver sua região no cubo.</p>
         <fieldset class="filters">
-          <legend data-i18n="filterLabel">Filtrar por foco do rótulo</legend>
-          <div id="filters" class="filter-list"></div>
+          <legend class="sr-only" data-i18n="filterLabel">Filtrar por foco do rótulo</legend>
+          <div class="filter-bar">
+            <svg class="ui-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#list-filter"></use></svg>
+            <div id="filters" class="filter-list"></div>
+          </div>
         </fieldset>
         <ul id="region-list" class="region-list"></ul>
         <button class="overview-button" id="overview" type="button">
-          <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#grid-2x2"></use></svg>
+          <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#grid-2x2"></use></svg>
           <span data-i18n="overview">Ver regiões do filtro</span>
         </button>
       </aside>
@@ -58,43 +69,42 @@
       <section class="workspace" aria-labelledby="cube-title">
         <div class="stage">
           <div class="stage-header">
-            <div>
-              <p class="stage-kicker"><span class="signal" aria-hidden="true"></span> <span data-i18n="view3d">Visualização 3D</span></p>
-              <h2 id="cube-title" data-i18n="cubeTitle">Espaço relacional</h2>
-            </div>
+            <h2 id="cube-title" data-i18n="cubeTitle">Espaço relacional</h2>
             <button class="stage-button reset-button" id="reset-view" type="button">
-              <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#rotate-ccw"></use></svg>
+              <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#rotate-ccw"></use></svg>
               <span class="reset-label" data-i18n="reset">Redefinir vista</span>
             </button>
           </div>
           <div class="viewport">
             <canvas id="cube" tabindex="0" role="img" aria-label="Cubo com regiões de arranjos relacionais" data-i18n-label="cubeLabel" aria-describedby="cube-help axis-legend"></canvas>
-            <div class="orbit-controls" role="group" aria-label="Controles de rotação" data-i18n-label="rotate">
+          </div>
+          <div class="stage-toolbar">
+            <div class="orbit-buttons" role="group" aria-label="Controles de rotação" data-i18n-label="rotate">
               <button class="stage-button" type="button" data-orbit="left" aria-label="Girar para a esquerda" data-i18n-label="left">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-left"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#arrow-left"></use></svg>
               </button>
               <button class="stage-button" type="button" data-orbit="up" aria-label="Girar para cima" data-i18n-label="up">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-up"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#arrow-up"></use></svg>
               </button>
               <button class="stage-button" type="button" data-orbit="down" aria-label="Girar para baixo" data-i18n-label="down">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-down"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#arrow-down"></use></svg>
               </button>
               <button class="stage-button" type="button" data-orbit="right" aria-label="Girar para a direita" data-i18n-label="right">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#arrow-right"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#arrow-right"></use></svg>
               </button>
             </div>
-            <div class="zoom-controls" role="group" aria-label="Controles de zoom" data-i18n-label="zoom">
+            <div class="zoom-buttons" role="group" aria-label="Controles de zoom" data-i18n-label="zoom">
               <button class="stage-button" type="button" data-zoom="-1" aria-label="Diminuir zoom" data-i18n-label="zoomOut">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#minus"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#minus"></use></svg>
               </button>
               <button class="stage-button" type="button" data-zoom="1" aria-label="Aumentar zoom" data-i18n-label="zoomIn">
-                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#plus"></use></svg>
+                <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#plus"></use></svg>
               </button>
             </div>
           </div>
           <div class="stage-footer">
             <ul class="axis-legend" id="axis-legend" aria-label="Eixos do cubo" data-i18n-label="axesLabel"></ul>
-            <p class="cube-help" id="cube-help">Arraste ou use as setas para girar. Toque em uma região para selecioná-la.</p>
+            <p class="cube-help" id="cube-help">Arraste ou use as setas para girar. Toque para selecionar.</p>
             <a class="stage-detail-link" id="stage-detail-link" href="#regioes" hidden></a>
           </div>
         </div>
@@ -108,22 +118,41 @@
 
     <section class="methodology" id="metodologia" aria-labelledby="method-title">
       <div class="method-lead">
-        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> <span data-i18n="methodology">Metodologia</span></p>
         <h2 id="method-title" data-i18n="methodTitle">Como ler este atlas</h2>
-        <p data-i18n="methodCopy">Cada volume ilustra uma faixa de acordos e práticas. Um mesmo arranjo pode caber em mais de uma região.</p>
+        <p data-i18n="methodCopy">Regiões sobrepostas ilustram acordos e práticas sem atribuir valor aos arranjos.</p>
         <div class="method-links">
           <a href="./METHODOLOGY.md" hreflang="pt-BR" data-i18n="methodNote">Nota metodológica</a>
           <a href="./REFERENCES.md" hreflang="pt-BR" data-i18n="references">Referências</a>
         </div>
       </div>
       <div class="method-notes">
-        <article><h3 data-i18n="hypothesesTitle">Três hipóteses em teste</h3><p data-i18n="hypothesesCopy">Exclusividade descreve o que fica reservado. Compartilhamento trata de rotina, recursos e responsabilidades. Compromisso descreve expectativas de continuidade e obrigações futuras.</p></article>
-        <article><h3 data-i18n="distinctionsTitle">Práticas, permissões e preferências</h3><p data-i18n="distinctionsCopy">O que acontece, o que foi acordado e o que alguém deseja são informações distintas. As faixas do atlas descrevem exemplos de configurações, sem avaliar pessoas ou atribuir valor aos arranjos.</p></article>
+        <article>
+          <h3>
+            <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#box"></use></svg>
+            <span data-i18n="hypothesesTitle">Três eixos provisórios</span>
+          </h3>
+          <dl class="method-terms">
+            <dt data-axis="exclusividade">Exclusividade</dt><dd data-i18n="exclusivityMeaning">O que fica reservado</dd>
+            <dt data-axis="compartilhamento">Compartilhamento</dt><dd data-i18n="sharingMeaning">Rotina, recursos e responsabilidades</dd>
+            <dt data-axis="compromisso">Compromisso</dt><dd data-i18n="commitmentMeaning">Expectativas de continuidade e obrigações futuras</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>
+            <svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#list-checks"></use></svg>
+            <span data-i18n="distinctionsTitle">O que observamos</span>
+          </h3>
+          <dl class="method-terms">
+            <dt data-i18n="practice">Prática</dt><dd data-i18n="practiceMeaning">O que acontece</dd>
+            <dt data-i18n="permission">Permissão</dt><dd data-i18n="permissionMeaning">O que foi acordado</dd>
+            <dt data-i18n="preference">Preferência</dt><dd data-i18n="preferenceMeaning">O que alguém deseja</dd>
+          </dl>
+        </article>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.2.2</span></span><a href="https://github.com/saulodias/relational-atlas" data-i18n="github">Código no GitHub</a></div>
+    <div class="shell footer-inner"><span>Relational Atlas <span class="footer-version">v0.2.3</span></span><a href="https://github.com/saulodias/relational-atlas" data-i18n="github">Código no GitHub</a></div>
   </footer>
   <noscript><p class="noscript">Ative o JavaScript para explorar as regiões interativas. A metodologia pode ser lida sem JavaScript.</p></noscript>
 </body>

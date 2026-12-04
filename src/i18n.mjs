@@ -1,6 +1,6 @@
-import en from './locales/en.mjs';
-import es from './locales/es.mjs';
-import ptBR from './locales/pt-BR.mjs';
+import en from './locales/en.mjs?v=0.2.3';
+import es from './locales/es.mjs?v=0.2.3';
+import ptBR from './locales/pt-BR.mjs?v=0.2.3';
 
 export const defaultLanguage = 'pt-BR';
 export const locales = { [defaultLanguage]: ptBR, en, es };

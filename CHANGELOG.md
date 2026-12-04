@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.2.3
+
+- Ícones de contexto na navegação, nos filtros, na comparação e na síntese metodológica.
+- Textos introdutórios mais curtos e definições em pares de termo e explicação.
+- Controles de rotação e zoom abaixo da área do gráfico.
+
 ## 0.2.2
 
 - Corrigido o tamanho dos ícones quando o navegador carrega a página com uma folha de estilos em cache.

@@ -1,6 +1,6 @@
 import { axes, focuses, regions } from './catalog.mjs';
-import { createCube } from './cube.mjs';
-import { createTranslator, locales, resolveLanguage } from './i18n.mjs';
+import { createCube } from './cube.mjs?v=0.2.3';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.3';
 import { filterRegions, intersect, toggleComparison, visibleSelection } from './model.mjs';
 
 const filters = document.querySelector('#filters');
@@ -30,6 +30,8 @@ let translator;
 
 const t = (key, values) => translator.message(key, values);
 const regionCopy = region => translator.locale.regions[region.id];
+const icon = name =>
+  `<svg class="ui-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg?v=0.2.3#${name}"></use></svg>`;
 
 const cube = createCube(canvas, select, zoom => {
   zoomButtons[0].disabled = zoom <= .7;
@@ -59,6 +61,9 @@ function changeLanguage(tag) {
   }
   document.querySelector('#cube-help').textContent = t(cube ? 'cubeHelp' : 'cubeUnavailable');
   const { axes: axisLabels, focuses: focusLabels } = translator.locale;
+  for (const element of document.querySelectorAll('[data-axis]')) {
+    element.textContent = axisLabels[element.dataset.axis];
+  }
   document.querySelector('#axis-legend').innerHTML = axes.map(({ key, color, symbol }) => (
     `<li><span class="axis-key" style="--axis:${color}">${symbol}</span>${axisLabels[key]}</li>`
   )).join('');
@@ -94,11 +99,11 @@ function properties(region) {
   )).join('')}</dl></details>`;
 }
 
-function detailHeader(label, title, action = '') {
-  return `<div class="detail-header"><div>
-    <p class="detail-kicker">${label}</p>
-    <h2 id="detail-title">${title}</h2>
-  </div>${action}</div>`;
+function detailHeader(symbol, title, action = '') {
+  return `<div class="detail-header">
+    <h2 id="detail-title">${icon(symbol)}<span>${title}</span></h2>
+    ${action}
+  </div>`;
 }
 
 function renderDetails(selected, restoreFocus) {
@@ -108,7 +113,7 @@ function renderDetails(selected, restoreFocus) {
   if (comparing && second) {
     const overlap = intersect(first.bounds, second.bounds);
     details.innerHTML = `
-      ${detailHeader(t('comparison'), t('sideBySide'), compareButton(t('endCompare')))}
+      ${detailHeader('columns-2', t('sideBySide'), compareButton(t('endCompare')))}
       <p class="detail-copy">${t('comparisonCopy')}</p>
       <div class="comparison-grid">${selected.map(region => (
         `<article class="comparison-item"><h3><span class="region-dot comparison-dot" style="--hue:${region.color}" aria-hidden="true"></span>${regionCopy(region).name}</h3>${ranges(region.bounds, region.color)}${properties(region)}</article>`
@@ -119,12 +124,12 @@ function renderDetails(selected, restoreFocus) {
   } else if (first) {
     const copy = regionCopy(first);
     details.innerHTML = `
-      ${detailHeader(t(comparing ? 'comparison' : 'selected'), copy.name, compareButton(t(comparing ? 'endCompare' : 'compare')))}
+      ${detailHeader(comparing ? 'columns-2' : 'scan', copy.name, compareButton(t(comparing ? 'endCompare' : 'compare')))}
       <p class="detail-copy">${comparing ? t('pickSecond') : copy.description}</p>
       ${ranges(first.bounds, first.color)}${properties(first)}`;
   } else {
     details.innerHTML = `
-      ${detailHeader(t('readingGuide'), t('overlapTitle'))}
+      ${detailHeader('layers', t('overlapTitle'))}
       <p class="detail-copy">${t('overviewCopy')}</p>`;
   }
   if (restore) details.querySelector('[data-compare]')?.focus();
@@ -140,8 +145,7 @@ function render({ restoreDetailFocus = false } = {}) {
   }
   list.innerHTML = matches.map(region => {
     const index = selection.indexOf(region.id);
-    const indicator = comparing ? translator.number(index + 1) :
-      '<svg class="ui-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="./assets/icons.svg#check"></use></svg>';
+    const indicator = comparing ? translator.number(index + 1) : icon('check');
     const { name, short } = regionCopy(region);
     return `<li><button class="region-button" type="button" data-region="${region.id}" aria-pressed="${index >= 0}" style="--hue:${region.color}">
       <span class="region-dot" aria-hidden="true"></span>

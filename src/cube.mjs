@@ -1,5 +1,5 @@
 import { axes } from './catalog.mjs';
-import { boxCorners, containsPoint, faces, makeCamera, unitBox } from './geometry.mjs';
+import { boxCorners, containsPoint, faces, makeCamera, unitBox } from './geometry.mjs?v=0.2.3';
 
 const defaultView = { yaw: -.69, pitch: .49, zoom: 1 };
 const axisGuides = [
@@ -78,7 +78,7 @@ export function createCube(canvas, onPick, onZoom) {
       const midY = (start.y + end.y) / 2;
       const distance = Math.hypot(midX - center.x, midY - center.y) || 1;
       const labelX = limit(midX + (midX - center.x) * 17 / distance, 12, width - 12);
-      const labelY = limit(midY + (midY - center.y) * 17 / distance, 12, height - 57);
+      const labelY = limit(midY + (midY - center.y) * 17 / distance, 12, height - 12);
       context.beginPath();
       context.roundRect(labelX - 9, labelY - 9, 18, 18, 4);
       context.fillStyle = '#211932';

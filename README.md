@@ -1,4 +1,4 @@
-# Relational Atlas · v0.2.2
+# Relational Atlas · v0.2.3
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
@@ -8,7 +8,7 @@ Atlas interativo para explorar e comparar arranjos relacionais em português bra
 
 - Arraste o cubo ou use as setas para girar. Use os botões de zoom ou a pinça com dois dedos.
 - Escolha um arranjo no catálogo ou toque em seu volume para ver as faixas. Os filtros agrupam os arranjos pelo foco do rótulo.
-- Use **Comparar arranjos** e escolha uma segunda região. O painel mostra as duas faixas e a interseção nos três eixos.
+- Use **Comparar** e escolha uma segunda região. O painel mostra as duas faixas e a interseção nos três eixos.
 - Use **Ver regiões do filtro** para voltar à vista geral. **Redefinir vista** restaura a orientação e o zoom.
 - Pelo teclado, use Tab para chegar aos controles, Enter ou Espaço para ativá-los e as setas para girar o cubo em foco. Home restaura a vista.
 - Selecione o idioma no cabeçalho. A troca preserva a exploração em andamento e o idioma escolhido fica na URL para compartilhamento. [Português](https://saulodias.github.io/relational-atlas/?lang=pt-BR) · [English](https://saulodias.github.io/relational-atlas/?lang=en) · [Español](https://saulodias.github.io/relational-atlas/?lang=es)
@@ -44,9 +44,9 @@ Para incluir um idioma, adicione seu módulo em `src/locales/`, registre-o em `s
 
 A interface adota o estilo de um atlas editorial para um público geral. A tipografia diferencia títulos e controles, a superfície clara enquadra o cubo escuro e a cor ajuda a identificar eixos e regiões. Rótulos e estados de seleção acompanham as cores.
 
-Os controles usam ícones Lucide de contorno fino, com nomes acessíveis e texto visível nas ações menos óbvias. O subconjunto fica em `assets/icons.svg`, servido junto da página e reaproveitado com `<use>`. Consulte a [biblioteca Lucide](https://lucide.dev/icons/) e os [avisos de licença incluídos](assets/LUCIDE-LICENSE.txt).
+Ícones Lucide de contorno fino sinalizam navegação, filtros e tipos de painel. Rótulos breves acompanham os ícones de contexto, e as ações da barra do cubo têm nomes acessíveis. O subconjunto fica em `assets/icons.svg`. Consulte a [biblioteca Lucide](https://lucide.dev/icons/) e os [avisos de licença incluídos](assets/LUCIDE-LICENSE.txt).
 
-Mantenha dimensões e traço nos elementos SVG para que os controles funcionem com uma versão anterior da folha de estilos em cache. Ao publicar uma versão, atualize o parâmetro `v` nas URLs de CSS e do módulo principal em `index.html`.
+Mantenha dimensões e traço nos elementos SVG para que os controles funcionem com uma versão anterior da folha de estilos em cache. Ao publicar, atualize o parâmetro `v` nas URLs dos recursos alterados que precisam ser carregados juntos.
 
 ## Publicação
 

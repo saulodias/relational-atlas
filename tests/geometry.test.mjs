@@ -19,7 +19,7 @@ test('a câmera mantém três faces frontais em vista oblíqua e preserva o cent
   const second = makeCamera({ yaw: 2.6, pitch: -.45, zoom: 1.3 }, 390, 340);
   for (const camera of [first, second]) {
     const { x, y, depth } = camera.project([.5, .5, .5]);
-    assert.deepEqual([x, y], [195, 149.5]);
+    assert.deepEqual([x, y], [195, 166]);
     assert.equal(Math.abs(depth), 0);
     assert.equal(faces.filter(({ normal }) => camera.depth(normal) > 0).length, 3);
   }
