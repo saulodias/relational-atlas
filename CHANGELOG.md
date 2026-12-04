@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.3.1
+
+- Fundos da página inicial se movem suavemente com a rolagem entre a abertura, o explorador e a metodologia.
+- A rolagem permanece nativa e o efeito respeita a preferência de movimento reduzido.
+
 ## 0.3.0
 
 - Questionário local com 11 perguntas e entrada na página inicial nos três idiomas.

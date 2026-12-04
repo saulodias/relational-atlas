@@ -1,0 +1,91 @@
+.home-chapter {
+  position: relative;
+  isolation: isolate;
+  --parallax-travel: 28px;
+  --chapter-top: #f8f7f3;
+  --chapter-bottom: #f8f7f3;
+  background: linear-gradient(var(--chapter-top), var(--chapter-bottom));
+}
+
+.chapter-background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chapter-art {
+  position: absolute;
+  inset: -4rem 0;
+}
+
+.chapter-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(var(--chapter-top), transparent 22%, transparent 72%, var(--chapter-bottom));
+}
+
+.home-intro {
+  --chapter-top: #fcf8f0;
+  --chapter-bottom: #f6f3f7;
+}
+.home-intro .chapter-art {
+  background:
+    repeating-radial-gradient(ellipse 75% 91% at 95% 40%, transparent 0 13px, #7955841c 14px, transparent 15px 22px)
+      right center / 58% 100% no-repeat,
+    radial-gradient(ellipse at 87% 38%, #eadcf2 0%, transparent 64%),
+    radial-gradient(ellipse at 12% 14%, #fcf3e2 0%, transparent 65%);
+  mask-image: linear-gradient(90deg, #0007, #000 88%);
+}
+
+.home-explorer {
+  --chapter-top: #f6f3f7;
+  --chapter-bottom: #f4eff6;
+  padding-block: .3rem clamp(1.8rem, 4vw, 3.2rem);
+}
+.home-explorer .chapter-art {
+  background:
+    radial-gradient(circle, #78578e38 .7px, transparent 1px) center / 17px 17px,
+    radial-gradient(ellipse at 75% 35%, #e6d9f2 0%, transparent 72%);
+}
+.home-explorer .chapter-background::after {
+  background: linear-gradient(var(--chapter-top), transparent 12%, transparent 80%, var(--chapter-bottom));
+}
+
+.home-methodology {
+  --chapter-top: #f4eff6;
+  --chapter-bottom: #f8f7f3;
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+.home-methodology .chapter-art {
+  background:
+    repeating-radial-gradient(ellipse 75% 86% at 98% 64%, transparent 0 15px, #825b8921 16px, transparent 17px 25px)
+      right center / 54% 100% no-repeat,
+    radial-gradient(ellipse at 77% 46%, #ebdff1 0%, transparent 69%);
+}
+.home-methodology .methodology { margin: 0 auto; }
+
+@media (min-width: 660px) {
+  .home-chapter { --parallax-travel: 51px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-art {
+    transform: translateY(calc(var(--chapter-position, 0) * var(--parallax-travel)));
+  }
+  @supports (animation-timeline: view()) and (view-timeline-name: --chapter) and (animation-range: cover) {
+    .home-chapter { view-timeline-name: --chapter; }
+    .chapter-art {
+      animation: chapter-parallax 1s linear both;
+      animation-timeline: --chapter;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes chapter-parallax {
+  from { transform: translateY(calc(-1 * var(--parallax-travel))); }
+  to { transform: translateY(var(--parallax-travel)); }
+}
