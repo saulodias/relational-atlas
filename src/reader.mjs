@@ -1,5 +1,5 @@
 import { documentFile, documentHref, documentKey, documents, explorerHref, resolveDocumentLink, sectionSlug } from './documents.mjs?v=0.2.5';
-import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.0';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.6';
 import { renderMarkdown } from './markdown.mjs';
 
 const url = new URL(location.href);

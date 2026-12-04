@@ -3,7 +3,7 @@ export default {
   skipPage: 'Ir al cuestionario',
   home: 'Relational Atlas, inicio',
   language: 'Idioma',
-  explorer: 'Explorador',
+  explorer: 'Mapa relacional',
   methodology: 'Metodología',
   quiz: 'Cuestionario',
   heading: '¿Cómo funciona',

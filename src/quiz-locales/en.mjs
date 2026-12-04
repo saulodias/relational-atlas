@@ -3,7 +3,7 @@ export default {
   skipPage: 'Skip to the quiz',
   home: 'Relational Atlas home',
   language: 'Language',
-  explorer: 'Explorer',
+  explorer: 'Relationship map',
   methodology: 'Methodology',
   quiz: 'Quiz',
   heading: 'How does this',

@@ -1,4 +1,4 @@
-# Relational Atlas · v0.3.5
+# Relational Atlas · v0.3.6
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
@@ -61,4 +61,4 @@ No repositório `saulodias/relational-atlas`, configure **Settings → Pages →
 
 [Metodologia](METHODOLOGY.md) · [Referências](REFERENCES.md) · [Histórico de mudanças](CHANGELOG.md) · [Orientações de contribuição](AGENTS.md)
 
-O explorador e o questionário funcionam localmente no navegador. As respostas ficam apenas na memória da página e são descartadas ao sair ou recarregar. A hospedagem recebe as requisições necessárias para servir os arquivos. O roteiro inclui visualizações alternativas, eventual coleta voluntária com consentimento separado, validação dimensional e revisão contínua da taxonomia.
+O mapa e o questionário funcionam localmente no navegador. As respostas ficam apenas na memória da página e são descartadas ao sair ou recarregar. A hospedagem recebe as requisições necessárias para servir os arquivos. O roteiro inclui visualizações alternativas, eventual coleta voluntária com consentimento separado, validação dimensional e revisão contínua da taxonomia.

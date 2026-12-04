@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.3.6
+
+- O Mapa relacional ocupa toda a largura e abre a camada de exploração. O catálogo fica logo abaixo.
+- As camadas aparecem por inteiro com uma transição de opacidade. A grade, o brilho e as curvas de fundo se deslocam em ritmos diferentes durante a rolagem.
+
 ## 0.3.5
 
 - As camadas da página inicial têm cantos retos e um degradê na borda que suaviza a sobreposição durante a rolagem.
