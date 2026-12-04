@@ -1,4 +1,4 @@
-# Relational Atlas · v0.3.10
+# Relational Atlas · v0.4.0
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
@@ -6,7 +6,8 @@ Atlas interativo para explorar e comparar arranjos relacionais em português bra
 
 ## Uso
 
-- Abra **Fazer o questionário** para explorar um vínculo específico em 11 perguntas. O resultado mostra estimativas por eixo e as regiões que incluem o ponto, quando há respostas suficientes.
+- Abra **Fazer o questionário** e escolha **Explorar os cenários** para ver um perfil de preferências em seis situações hipotéticas.
+- Escolha **Mapear um vínculo** para descrever um vínculo existente em 11 perguntas e ver estimativas por eixo quando houver respostas suficientes.
 
 - Arraste o cubo ou use as setas para girar. Use os botões de zoom ou a pinça com dois dedos.
 - Escolha um arranjo no catálogo ou toque em seu volume para ver as faixas. Os filtros agrupam os arranjos pelo foco do rótulo.
@@ -36,6 +37,7 @@ node --test
 - `src/catalog.mjs` define identificadores, eixos, filtros, faixas e propriedades.
 - `src/locales/` contém os textos da interface e das fichas por idioma. `src/i18n.mjs` registra os idiomas e formata os textos.
 - `src/model.mjs` contém funções puras para filtrar, selecionar e calcular interseções.
+- `src/preference-model.mjs` define a escala, os cenários e o perfil de preferências.
 - `src/quiz-model.mjs` define as perguntas, o cálculo exploratório e a busca de regiões por coordenada. Os textos do questionário ficam em `src/quiz-locales/`.
 - `src/geometry.mjs` e `src/cube.mjs` implementam a projeção e as interações com o Canvas. O renderizador recebe as regiões visíveis e informa a seleção por identificador.
 - `src/app.mjs` integra o catálogo, o cubo e o painel sem incorporar regras de classificação ao renderizador.

@@ -60,3 +60,7 @@ Sharing answers use estimated percentage ranges. For commitment, continuity dist
 The point appears when all three axes have estimates. A region appears in the list if its three closed intervals contain the point. There may be several regions or none. The estimates and boundaries support exploration and await empirical validation.
 
 Answers stay in the page’s memory and clear when you leave or reload. The quiz runs in the browser without an account.
+
+### Scenario-based preference profile
+
+Six hypothetical situations ask which agreements a person would consider. The scale has five positions from strongly opposed to very open, with neutral at its midpoint. “It depends,” “I’m unsure,” and skipped items are distinct from the midpoint. The result lists answers by theme without calculating coordinates, averages, or matching regions. The relationship between the scenarios and the axes, and the interpretation of the scale, require empirical validation. Answers stay in the page’s memory.

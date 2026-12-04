@@ -3,9 +3,10 @@ import { createCube } from './cube.mjs?v=0.3.0';
 import { documentHref, explorerHref } from './documents.mjs?v=0.2.5';
 import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.6';
 import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from './quiz-model.mjs?v=0.3.2';
-import en from './quiz-locales/en.mjs?v=0.3.10';
-import es from './quiz-locales/es.mjs?v=0.3.10';
-import ptBR from './quiz-locales/pt-BR.mjs?v=0.3.10';
+import { opennessAnswers, preferenceProfile, preferenceScenarios } from './preference-model.mjs?v=0.4.0';
+import en from './quiz-locales/en.mjs?v=0.4.0';
+import es from './quiz-locales/es.mjs?v=0.4.0';
+import ptBR from './quiz-locales/pt-BR.mjs?v=0.4.0';
 
 const translations = { 'pt-BR': ptBR, en, es };
 const screen = document.querySelector('#quiz-screen');
@@ -13,10 +14,11 @@ const navigation = document.querySelector('#quiz-navigation');
 const nextButton = navigation.querySelector('[data-action="next"]');
 const nextLabel = document.querySelector('#quiz-next-label');
 const picker = document.querySelector('#language');
-const total = questions.length;
+const paths = { scenarios: preferenceScenarios, relationship: questions };
 const answers = Object.create(null);
 let language = resolveLanguage(new URL(location.href).searchParams.get('lang'));
 let view = 'intro';
+let mode = 'scenarios';
 let step = 0;
 let resultCube;
 
@@ -46,60 +48,66 @@ function updateLanguage() {
   }
 }
 
-function renderIntro(text, atlas) {
+function renderIntro(text) {
   screen.innerHTML = `<section class="quiz-hero" aria-labelledby="quiz-title">
-    <div class="quiz-hero-main">
-      <p class="eyebrow quiz-eyebrow">${icon('list-checks')}${text.quiz}</p>
-      <h1 id="quiz-title" tabindex="-1">${text.heading} <em>${text.emphasis}</em></h1>
-      <p class="quiz-lead">${text.introduction}</p>
-      <button type="button" data-action="begin" class="quiz-primary">${text.begin}</button>
-      <ul class="quiz-meta">
-        <li>${format(text.questionCount, { total: atlas.number(total) })}</li>
-        <li>${text.private}</li>
-      </ul>
-      <p class="quiz-privacy">${text.privacy}</p>
+    <h1 id="quiz-title" tabindex="-1">${text.heading} <em>${text.emphasis}</em></h1>
+    <div class="quiz-modes">
+      <section class="quiz-mode" aria-labelledby="quiz-scenarios-title">
+        <h2 id="quiz-scenarios-title">${text.scenarios.name}</h2>
+        <p id="quiz-scenarios-intro">${text.scenarios.intro}</p>
+        <button type="button" data-action="begin-scenarios" class="quiz-primary" aria-describedby="quiz-scenarios-intro">${text.scenarios.begin}</button>
+      </section>
+      <section class="quiz-mode" aria-labelledby="quiz-relationship-title">
+        <h2 id="quiz-relationship-title">${text.relationshipName}</h2>
+        <p id="quiz-relationship-intro">${text.introduction}</p>
+        <button type="button" data-action="begin" class="action-button" aria-describedby="quiz-relationship-intro">${text.begin}</button>
+      </section>
     </div>
-    <ul class="quiz-axis-stack" aria-label="${atlas.message('axesLabel')}">
-      ${axes.map(({ key, symbol, color }) => `<li class="quiz-axis-card" style="--axis:${color}">
-        <span class="quiz-axis-symbol" aria-hidden="true">${symbol}</span>
-        <div><strong>${atlas.locale.axes[key]}</strong><p>${text.axisNotes[key]}</p></div>
-      </li>`).join('')}
-    </ul>
+    <p class="quiz-privacy">${text.privacy}</p>
   </section>`;
 }
 
 function renderQuestion(text, atlas) {
-  const question = questions[step];
-  const [prompt, help] = text.prompts[question.id];
+  const question = paths[mode][step];
+  const total = paths[mode].length;
+  const scenario = mode === 'scenarios';
+  const [prompt, help] = scenario ? [text.scenarios.prompts[question.id], text.scenarios.help] : text.prompts[question.id];
   const progress = format(text.progress, { step: atlas.number(step + 1), total: atlas.number(total) });
   const axis = axes.find(axis => axis.key === question.axis);
   const color = axis?.color ?? '#bca4ff';
-  const section = axis ? atlas.locale.axes[axis.key] : text.context;
+  const section = scenario ? text.scenarios.themes[question.axis] : axis ? atlas.locale.axes[axis.key] : text.context;
+  const kind = scenario ? text.kinds.preference : text.kinds[question.kind];
   const selected = answers[question.id];
-  const isScale = question.options === 'shared' || question.options === 'future';
+  const isScale = scenario || question.options === 'shared' || question.options === 'future';
   const layout = isScale ? ' quiz-choice-list--scale' : question.options === 'horizon' ? ' quiz-choice-list--horizon' : '';
-  const choices = Object.keys(answerSets[question.options]);
-  const uncertainty = ['unknown', 'notApplicable'];
+  const scaleLayout = scenario ? ' quiz-choice-list--openness' : '';
+  const answersForQuestion = scenario ? opennessAnswers : answerSets[question.options];
+  const labels = scenario ? text.scenarios.options : text.options;
+  const uncertainty = scenario ? ['depends', 'unsure'] : ['unknown', 'notApplicable'];
+  const choices = Object.keys(answersForQuestion).filter(answer => !uncertainty.includes(answer));
   const choice = (answer, level = 0) => `<label class="quiz-option">
     <input class="sr-only" type="radio" name="quiz-answer" value="${answer}" ${answer === selected ? 'checked' : ''}>
     ${level ? `<span class="quiz-scale-dot" style="--level:${level}" aria-hidden="true"></span>` : ''}
-    <span class="quiz-option-text">${text.options[answer]}</span>
+    <span class="quiz-option-text">${labels[answer]}</span>
     <span class="quiz-choice-check" aria-hidden="true">${icon('check')}</span>
   </label>`;
 
   screen.innerHTML = `<section class="quiz-question" aria-labelledby="quiz-title" style="--quiz-accent:${color}">
-    <div class="quiz-question-meta"><span>${section} · ${text.kinds[question.kind]}</span><span>${progress}</span></div>
+    <div class="quiz-question-meta"><span>${section} · ${kind}</span><span>${progress}</span></div>
     <progress max="${total}" value="${step + 1}" aria-label="${progress}"></progress>
     <h1 id="quiz-title" tabindex="-1">${prompt}</h1>
     <p id="quiz-help" class="quiz-question-help">${help}</p>
     <fieldset class="quiz-options" aria-describedby="quiz-help">
       <legend class="sr-only">${prompt}</legend>
-      <div class="quiz-choice-list${layout}">${choices.filter(answer => !uncertainty.includes(answer)).map((answer, index) =>
-        choice(answer, isScale ? index + 1 : 0)).join('')}</div>
+      <div class="quiz-choice-list${layout}${scaleLayout}">${choices.map((answer, index) => {
+        const level = scenario ? 2 * Math.abs(opennessAnswers[answer]) + 1 : isScale ? index + 1 : 0;
+        return choice(answer, level);
+      }).join('')}</div>
       <div class="quiz-uncertainty">${uncertainty.map(answer => choice(answer)).join('')}</div>
     </fieldset>
   </section>`;
-  nextLabel.textContent = step === total - 1 ? text.submit : text.next;
+  const submit = scenario ? text.scenarios.submit : text.submit;
+  nextLabel.textContent = step === total - 1 ? submit : text.next;
   nextButton.disabled = !selected;
 }
 
@@ -113,6 +121,36 @@ function renderContext(text) {
     <p>${text.contextCopy}</p>
     <dl class="quiz-context-list">${rows.map(([id, kind]) =>
       `<div><dt>${text.kinds[kind]}</dt><dd>${text.options[answers[id]]}</dd></div>`).join('')}</dl>
+  </section>`;
+}
+
+function resultActions(text) {
+  return `<div class="quiz-actions quiz-end-actions">
+    <button type="button" data-action="review" class="action-button">${text.review}</button>
+    <button type="button" data-action="restart" class="quiz-back">${text.restart}</button>
+    <a href="${explorerHref(language)}">${text.explore}</a>
+  </div>`;
+}
+
+function renderPreferences(text, atlas) {
+  const copy = text.scenarios;
+  const profile = preferenceProfile(answers);
+  const answered = profile.filter(({ answer }) => answer !== null).length;
+  const count = format(copy.coverage, { answered: atlas.number(answered), total: atlas.number(profile.length) });
+  screen.innerHTML = `<section class="quiz-results" aria-labelledby="quiz-title">
+    <header class="quiz-result-heading">
+      <p class="eyebrow quiz-eyebrow">${icon('list-checks')}${count}</p>
+      <h1 id="quiz-title" tabindex="-1">${copy.resultTitle}</h1>
+      <p>${copy.resultCopy}</p>
+    </header>
+    <div class="quiz-profile">
+      ${axes.map(({ key, color }) => `<section class="quiz-panel quiz-profile-group" style="--axis:${color}">
+        <h2>${copy.themes[key]}</h2>
+        <dl>${profile.filter(({ axis }) => axis === key).map(({ id, answer }) =>
+          `<div><dt>${copy.prompts[id]}</dt><dd>${answer === null ? copy.skipped : copy.options[answer]}</dd></div>`).join('')}</dl>
+      </section>`).join('')}
+    </div>
+    ${resultActions(text)}
   </section>`;
 }
 
@@ -152,11 +190,7 @@ function renderResult(text, atlas) {
         `<li style="--hue:${region.color}"><span class="region-dot" aria-hidden="true"></span>${atlas.locale.regions[region.id].name}</li>`).join('')}</ul>` : ''}
     </section>` : `<p class="quiz-panel quiz-missing">${text.partial}</p>`}
     ${renderContext(text)}
-    <div class="quiz-actions quiz-end-actions">
-      <button type="button" data-action="review" class="action-button">${text.review}</button>
-      <button type="button" data-action="restart" class="quiz-back">${text.restart}</button>
-      <a href="${explorerHref(language)}">${text.explore}</a>
-    </div>
+    ${resultActions(text)}
   </section>`;
 
   if (point) {
@@ -181,9 +215,10 @@ function render(focusHeading = false) {
   const atlas = createTranslator(language);
   document.body.dataset.quizView = view;
   navigation.hidden = view !== 'question';
-  if (view === 'intro') renderIntro(text, atlas);
+  if (view === 'intro') renderIntro(text);
   if (view === 'question') renderQuestion(text, atlas);
-  if (view === 'result') renderResult(text, atlas);
+  if (view === 'result' && mode === 'scenarios') renderPreferences(text, atlas);
+  if (view === 'result' && mode === 'relationship') renderResult(text, atlas);
   if (focusHeading) {
     document.querySelector('#quiz-title').focus({ preventScroll: true });
     if (view !== 'question') screen.scrollIntoView({ block: 'start' });
@@ -193,6 +228,7 @@ function render(focusHeading = false) {
 function resetQuiz() {
   for (const id of Object.keys(answers)) delete answers[id];
   view = 'intro';
+  mode = 'scenarios';
   step = 0;
 }
 
@@ -211,9 +247,10 @@ picker.addEventListener('change', () => {
 });
 
 screen.addEventListener('change', event => {
-  const question = questions[step];
-  if (view !== 'question' || event.target.name !== 'quiz-answer' ||
-      !Object.hasOwn(answerSets[question.options], event.target.value)) return;
+  if (view !== 'question' || event.target.name !== 'quiz-answer') return;
+  const question = paths[mode][step];
+  const choices = mode === 'scenarios' ? opennessAnswers : answerSets[question.options];
+  if (!Object.hasOwn(choices, event.target.value)) return;
   answers[question.id] = event.target.value;
   nextButton.disabled = false;
 });
@@ -222,8 +259,11 @@ document.querySelector('.quiz-main').addEventListener('click', event => {
   const button = event.target.closest('button[data-action]');
   if (!button) return;
   switch (button.dataset.action) {
+    case 'begin-scenarios':
     case 'begin':
     case 'review':
+      if (button.dataset.action === 'begin-scenarios') mode = 'scenarios';
+      if (button.dataset.action === 'begin') mode = 'relationship';
       view = 'question';
       step = 0;
       break;
@@ -235,13 +275,13 @@ document.querySelector('.quiz-main').addEventListener('click', event => {
       else view = 'intro';
       break;
     case 'skip':
-      delete answers[questions[step].id];
-      if (step === total - 1) view = 'result';
+      delete answers[paths[mode][step].id];
+      if (step === paths[mode].length - 1) view = 'result';
       else step += 1;
       break;
     case 'next':
-      if (!answers[questions[step].id]) return;
-      if (step === total - 1) view = 'result';
+      if (!answers[paths[mode][step].id]) return;
+      if (step === paths[mode].length - 1) view = 'result';
       else step += 1;
       break;
     case 'rotate':

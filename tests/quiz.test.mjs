@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { axes, regions } from '../src/catalog.mjs';
 import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from '../src/quiz-model.mjs';
+import { opennessAnswers, preferenceProfile, preferenceScenarios } from '../src/preference-model.mjs';
 import en from '../src/quiz-locales/en.mjs';
 import es from '../src/quiz-locales/es.mjs';
 import ptBR from '../src/quiz-locales/pt-BR.mjs';
@@ -31,6 +32,27 @@ test('perguntas, opções e textos têm cobertura em três idiomas', () => {
       for (const choice of Object.keys(answerSets[options])) assert.ok(copy.options[choice], choice);
     }
   }
+});
+
+test('a escala de preferências tem cinco posições e escolhas separadas para dúvida e condições', () => {
+  assert.deepEqual(Object.values(opennessAnswers), [-2, -1, 0, 1, 2, null, null]);
+  const allIds = [...questions, ...preferenceScenarios].map(({ id }) => id);
+  assert.equal(new Set(allIds).size, allIds.length);
+  for (const { key } of axes) assert.equal(preferenceScenarios.filter(({ axis }) => axis === key).length, 2);
+  for (const { scenarios } of [ptBR, en, es]) {
+    for (const { id, axis } of preferenceScenarios) {
+      assert.ok(scenarios.prompts[id]);
+      assert.ok(scenarios.themes[axis]);
+    }
+    for (const choice of Object.keys(opennessAnswers)) assert.ok(scenarios.options[choice], choice);
+  }
+});
+
+test('o perfil conserva respostas distintas e não alimenta o ponto do vínculo', () => {
+  const answers = { outsideDates: 'neutral', outsideSex: 'depends', sharedTime: 'unsure', sharedExpenses: 'open', oneYearPlan: 'invalid' };
+  assert.deepEqual(preferenceProfile(answers).map(({ answer }) => answer), ['neutral', 'depends', 'unsure', 'open', null, null]);
+  assert.equal(resultPoint(assessAnswers(answers)), null);
+  assert.deepEqual(assessAnswers({ ...sample, ...answers }), assessAnswers(sample));
 });
 
 test('pontua apenas valores conhecidos e exige duas respostas por eixo', () => {

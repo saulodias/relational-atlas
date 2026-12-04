@@ -6,17 +6,44 @@ export default {
   explorer: 'Mapa relacional',
   methodology: 'Metodologia',
   quiz: 'Questionário',
-  heading: 'Como funciona',
-  emphasis: 'esse vínculo?',
+  heading: 'O que faz sentido',
+  emphasis: 'para você?',
+  relationshipName: 'Um vínculo atual',
   introduction: 'Escolha um vínculo específico ou delimite uma rede de pessoas. Use esse mesmo grupo como referência para responder sobre acordos, rotina e planos.',
-  begin: 'Começar questionário',
-  questionCount: '{total} perguntas',
-  private: 'Respostas privadas',
+  begin: 'Mapear um vínculo',
   privacy: 'As respostas ficam nesta página e somem ao sair ou recarregar. Você pode pular qualquer pergunta.',
-  axisNotes: {
-    exclusividade: 'O que só é permitido entre as pessoas do vínculo ou da rede',
-    compartilhamento: 'Quanto da vida é compartilhado',
-    compromisso: 'O que se espera e se planeja para o futuro',
+  scenarios: {
+    name: 'Suas preferências',
+    intro: 'Imagine um vínculo ou uma rede em que gostaria de estar. Explore seis situações e veja a quais você estaria aberto.',
+    begin: 'Explorar os cenários',
+    help: 'Quão aberto você estaria a esse acordo?',
+    submit: 'Ver preferências',
+    resultTitle: 'Suas preferências',
+    resultCopy: 'Veja a que você estaria aberto em cada situação. As respostas refletem suas preferências sobre acordos hipotéticos.',
+    coverage: '{answered} de {total} cenários respondidos',
+    skipped: 'Pulou',
+    themes: {
+      exclusividade: 'Vínculos com outras pessoas',
+      compartilhamento: 'Vida compartilhada',
+      compromisso: 'Compromissos futuros'
+    },
+    options: {
+      opposed: 'Muito contra',
+      somewhatOpposed: 'Um pouco contra',
+      neutral: 'Neutro',
+      somewhatOpen: 'Um pouco a favor',
+      open: 'Muito a favor',
+      depends: 'Depende',
+      unsure: 'Não sei'
+    },
+    prompts: {
+      outsideDates: 'Cada pessoa poderia sair para encontros românticos com pessoas de fora do vínculo ou da rede.',
+      outsideSex: 'Cada pessoa poderia ter relações sexuais com pessoas de fora do vínculo ou da rede.',
+      sharedTime: 'Reservaríamos um horário semanal para passar tempo em conjunto.',
+      sharedExpenses: 'Cada pessoa contribuiria com parte do seu orçamento para despesas em comum.',
+      oneYearPlan: 'Assumiríamos o compromisso de manter o vínculo ou a rede por pelo menos um ano.',
+      ongoingSupport: 'Combinaríamos hoje uma responsabilidade para assumir em conjunto pelos próximos seis meses.'
+    }
   },
   progress: 'Pergunta {step} de {total}',
   kinds: { agreement: 'Acordo', practice: 'Prática', preference: 'Preferência' },

@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.4.0
+
+- Seis cenários abrem o questionário com uma escala de preferências de cinco posições. O perfil reúne as respostas por tema.
+- O percurso de 11 perguntas para mapear um vínculo atual continua disponível na abertura. Os cenários usam dados e resultados próprios.
+
 ## 0.3.10
 
 - Voltar, Pular e Continuar ficam na mesma posição durante todas as perguntas. As alternativas aparecem em superfícies de cantos retos.

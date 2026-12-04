@@ -6,17 +6,44 @@ export default {
   explorer: 'Relationship map',
   methodology: 'Methodology',
   quiz: 'Quiz',
-  heading: 'How does this',
-  emphasis: 'relationship work?',
+  heading: 'What feels right',
+  emphasis: 'for you?',
+  relationshipName: 'An existing relationship',
   introduction: 'Choose one relationship or define a network of people. Keep the same group in mind when answering about agreements, daily life, and plans.',
-  begin: 'Start the quiz',
-  questionCount: '{total} questions',
-  private: 'Private answers',
+  begin: 'Map a relationship',
   privacy: 'Answers stay on this page and clear when you leave or reload. You can skip any question.',
-  axisNotes: {
-    exclusividade: 'What is allowed only among people in the relationship or network',
-    compartilhamento: 'How much of everyday life is shared',
-    compromisso: 'What people expect and plan for the future',
+  scenarios: {
+    name: 'Your preferences',
+    intro: 'Imagine a relationship or network you’d like to be part of. Explore six situations to see what you’d be open to.',
+    begin: 'Try the scenarios',
+    help: 'How open would you be to this agreement?',
+    submit: 'See preferences',
+    resultTitle: 'Your preference profile',
+    resultCopy: 'See what you’d be open to in each situation. Your answers reflect your preferences about hypothetical agreements.',
+    coverage: '{answered} of {total} scenarios answered',
+    skipped: 'Skipped',
+    themes: {
+      exclusividade: 'Connections with other people',
+      compartilhamento: 'Shared life',
+      compromisso: 'Future commitments'
+    },
+    options: {
+      opposed: 'Strongly opposed',
+      somewhatOpposed: 'Somewhat opposed',
+      neutral: 'Neutral',
+      somewhatOpen: 'Somewhat open',
+      open: 'Very open',
+      depends: 'It depends',
+      unsure: 'I’m unsure'
+    },
+    prompts: {
+      outsideDates: 'Each person could go on romantic dates with people outside the relationship or network.',
+      outsideSex: 'Each person could have sex with people outside the relationship or network.',
+      sharedTime: 'We’d set aside a regular time every week to spend together.',
+      sharedExpenses: 'Each person would put part of their budget toward shared expenses.',
+      oneYearPlan: 'We’d commit to keeping the relationship or network going for at least a year.',
+      ongoingSupport: 'We’d agree today to take on a responsibility together for the next six months.'
+    }
   },
   progress: 'Question {step} of {total}',
   kinds: { agreement: 'Agreement', practice: 'Practice', preference: 'Preference' },

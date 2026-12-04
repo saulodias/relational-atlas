@@ -60,3 +60,7 @@ As respostas de compartilhamento usam estimativas em faixas percentuais. Para co
 O ponto aparece quando os três eixos têm estimativas. Uma região aparece na lista se contiver o ponto em seus três intervalos fechados. Pode haver várias regiões ou nenhuma. As estimativas e os limites servem à exploração e aguardam validação empírica.
 
 As respostas ficam na memória da página e são descartadas ao sair ou recarregar. O questionário funciona no navegador sem conta.
+
+### Perfil de preferências por cenários
+
+Seis situações hipotéticas pedem que a pessoa avalie quais acordos aceitaria. A escala tem cinco posições, de oposição forte a muita abertura, com uma posição neutra no centro. «Depende», «Não sei» e a possibilidade de pular são estados separados da posição neutra. O resultado lista as respostas por tema, sem calcular coordenadas, médias ou regiões compatíveis. A ligação dos cenários com os eixos e a interpretação da escala exigem validação empírica. As respostas ficam na memória da página.

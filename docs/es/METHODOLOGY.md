@@ -60,3 +60,7 @@ Las respuestas sobre compartir usan rangos porcentuales estimados. En el eje de 
 El punto aparece cuando los tres ejes tienen estimaciones. Una región figura en la lista si sus tres intervalos cerrados contienen el punto. Puede haber varias regiones o ninguna. Las estimaciones y los límites sirven para explorar y aún requieren validación empírica.
 
 Las respuestas quedan en la memoria de la página y se borran al salir o recargar. El cuestionario funciona en el navegador sin una cuenta.
+
+### Perfil de preferencias por escenarios
+
+Seis situaciones hipotéticas preguntan qué acuerdos consideraría aceptar una persona. La escala tiene cinco posiciones, desde muy en contra hasta muy a favor, con una posición neutral en el centro. «Depende», «No lo sé» y la opción de saltar una pregunta son estados distintos de la posición neutral. El resultado enumera las respuestas por tema sin calcular coordenadas, promedios ni regiones compatibles. La relación de los escenarios con los ejes y la interpretación de la escala requieren validación empírica. Las respuestas quedan en la memoria de la página.
