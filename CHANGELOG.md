@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.3.7
+
+- A rolagem faz uma pausa visual entre as camadas. O título e o botão de redefinir acompanham o cubo enquanto o painel estiver na tela, e o fade termina mais cedo.
+
 ## 0.3.6
 
 - O Mapa relacional ocupa toda a largura e abre a camada de exploração. O catálogo fica logo abaixo.

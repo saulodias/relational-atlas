@@ -68,10 +68,13 @@
 .map-catalog .filter-button[aria-pressed="true"] { background: #282235; }
 
 .home-exploration .stage {
+  overflow: visible;
   border: 0;
   border-radius: 0;
   box-shadow: 0 1.15rem 2.5rem -1.5rem #3123484d;
 }
+
+.map-heading { background: var(--night); }
 
 .home-exploration .stage-header,
 .home-exploration .stage-footer { padding-inline: 0; }
@@ -139,6 +142,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-opening,
+  .home-reading { min-block-size: 100svh; }
+
+  .home-reading {
+    display: grid;
+    align-items: center;
+  }
+
+  .home-pause { block-size: clamp(4rem, 17svh, 10rem); }
+
   .home-layer::after {
     background-position: center calc(-2.5rem + 5rem * var(--contour-depth, .5));
   }
@@ -159,6 +172,12 @@
 
   .home-stack[data-layered] :is(.home-exploration, .home-reading) {
     opacity: var(--arrival, 1);
+  }
+
+  .home-stack[data-layered]:not(:has(:focus-visible)) .map-heading {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
   }
 
   /* Keep focused elements in the normal reading order and out from under later layers. */

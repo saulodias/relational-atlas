@@ -26,9 +26,9 @@ function ease(value) {
 }
 
 function arrival(top, height, remaining) {
-  // Finish the fade even when the last section cannot reach the middle of the screen.
+  // Complete the fade near the bottom edge, even on a short page.
   const start = height * .98;
-  const end = Math.max(height * .52, top - remaining);
+  const end = Math.max(height * .79, top - remaining);
   return remaining <= 0 ? 1 : ease((start - top) / Math.max(1, start - end));
 }
 
