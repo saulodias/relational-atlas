@@ -15,6 +15,8 @@ export default {
     introTitle: 'Explora el espacio',
     introEmphasis: 'relacional.',
     introCopy: 'Compara formas de relacionarse en tres ejes provisionales.',
+    quizCta: 'Hacer el cuestionario',
+    quizPrivacy: 'Las respuestas se quedan en la página del cuestionario.',
     filterLabel: 'Filtrar por lo que describe cada etiqueta',
     countOne: '{count} configuración',
     countOther: '{count} configuraciones',

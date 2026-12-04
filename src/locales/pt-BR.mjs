@@ -15,6 +15,8 @@ export default {
     introTitle: 'Explore o espaço',
     introEmphasis: 'relacional.',
     introCopy: 'Compare formas de se relacionar em três eixos provisórios.',
+    quizCta: 'Fazer o questionário',
+    quizPrivacy: 'As respostas ficam na página do questionário.',
     filterLabel: 'Filtrar por foco do rótulo',
     countOne: '{count} arranjo',
     countOther: '{count} arranjos',

@@ -15,6 +15,8 @@ export default {
     introTitle: 'Explore the',
     introEmphasis: 'relationship space.',
     introCopy: 'Compare ways of relating across three provisional axes.',
+    quizCta: 'Take the quiz',
+    quizPrivacy: 'Answers stay on the quiz page.',
     filterLabel: 'Filter by what the label describes',
     countOne: '{count} arrangement',
     countOther: '{count} arrangements',

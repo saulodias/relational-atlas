@@ -1,7 +1,7 @@
 import { axes, focuses, regions } from './catalog.mjs';
-import { createCube } from './cube.mjs?v=0.2.3';
+import { createCube } from './cube.mjs?v=0.3.0';
 import { documentHref } from './documents.mjs?v=0.2.5';
-import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.2.5';
+import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.0';
 import { filterRegions, intersect, toggleComparison, visibleSelection } from './model.mjs';
 
 const filters = document.querySelector('#filters');
@@ -63,6 +63,7 @@ function changeLanguage(tag) {
   for (const link of document.querySelectorAll('[data-document]')) {
     link.href = documentHref(link.dataset.document, tag);
   }
+  document.querySelector('#open-quiz').href = `./quiz.html?${new URLSearchParams({ lang: tag })}`;
   document.querySelector('#cube-help').textContent = t(cube ? 'cubeHelp' : 'cubeUnavailable');
   const { axes: axisLabels, focuses: focusLabels } = translator.locale;
   for (const element of document.querySelectorAll('[data-axis]')) {

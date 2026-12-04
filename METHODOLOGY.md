@@ -47,4 +47,14 @@ A [bibliografia inicial](REFERENCES.md) oferece pontos de partida, com limites d
 
 Use entrevistas cognitivas para testar se os itens significam o mesmo para diferentes participantes e contextos brasileiros. Com dados voluntários e suficientes, compare dimensionalidade e invariância de medida, examine dependência entre eixos e avalie estabilidade de agrupamentos por reamostragem ou amostras separadas. Predefina critérios de revisão e documente resultados nulos, ambiguidades e divergências. A validação deve poder manter, dividir, fundir ou descartar eixos independentemente das preferências dos idealizadores.
 
-O questionário previsto deve funcionar localmente por padrão. Uma eventual coleta de pesquisa deverá exigir ação e consentimento separados, minimização dos dados e regras claras de retenção. A v0.1 implementa exploração e comparação.
+Uma eventual coleta de pesquisa deverá exigir ação e consentimento separados, minimização dos dados e regras claras de retenção.
+
+## Questionário exploratório · v0.3
+
+Escolha um vínculo ou rede para responder. Nove perguntas alimentam os eixos. Exclusividade usa três perguntas sobre os acordos vigentes. Compartilhamento usa três perguntas sobre o cotidiano nos últimos três meses. Compromisso usa três perguntas sobre expectativas comuns, planos combinados e responsabilidades futuras. Duas perguntas opcionais sobre prática e preferência sexual contextualizam o acordo sem alterar o resultado.
+
+As opções do questionário usam valores ilustrativos. Para exclusividade, abertura, permissão com condições e reserva correspondem a 0, 50 e 100. As escalas de compartilhamento e compromisso usam 0, 25, 50, 75 e 100. O resultado de um eixo é a média dos itens pontuáveis, arredondada ao múltiplo de 5 mais próximo, com pelo menos dois dos três itens respondidos. Ausência de acordo, resposta desconhecida, item não aplicável e item pulado ficam fora da média.
+
+O ponto aparece quando os três eixos têm estimativas. Uma região aparece na lista se contiver o ponto em seus três intervalos fechados. Pode haver várias regiões ou nenhuma. As estimativas e os limites servem à exploração e aguardam validação empírica.
+
+As respostas ficam na memória da página e são descartadas ao sair ou recarregar. O questionário funciona no navegador sem conta.

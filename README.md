@@ -1,10 +1,12 @@
-# Relational Atlas · v0.2.5
+# Relational Atlas · v0.3.0
 
 Atlas interativo para explorar e comparar arranjos relacionais em português brasileiro, inglês e espanhol. As regiões do cubo representam combinações ilustrativas de exclusividade, compartilhamento e compromisso. Os eixos são hipóteses de trabalho.
 
 **Endereço do GitHub Pages:** [saulodias.github.io/relational-atlas](https://saulodias.github.io/relational-atlas/).
 
 ## Uso
+
+- Abra **Fazer o questionário** para explorar um vínculo específico em 11 perguntas. O resultado mostra estimativas por eixo e as regiões que incluem o ponto, quando há respostas suficientes.
 
 - Arraste o cubo ou use as setas para girar. Use os botões de zoom ou a pinça com dois dedos.
 - Escolha um arranjo no catálogo ou toque em seu volume para ver as faixas. Os filtros agrupam os arranjos pelo foco do rótulo.
@@ -34,6 +36,7 @@ node --test
 - `src/catalog.mjs` define identificadores, eixos, filtros, faixas e propriedades.
 - `src/locales/` contém os textos da interface e das fichas por idioma. `src/i18n.mjs` registra os idiomas e formata os textos.
 - `src/model.mjs` contém funções puras para filtrar, selecionar e calcular interseções.
+- `src/quiz-model.mjs` define as perguntas, o cálculo exploratório e a busca de regiões por coordenada. Os textos do questionário ficam em `src/quiz-locales/`.
 - `src/geometry.mjs` e `src/cube.mjs` implementam a projeção e as interações com o Canvas. O renderizador recebe as regiões visíveis e informa a seleção por identificador.
 - `src/app.mjs` integra o catálogo, o cubo e o painel sem incorporar regras de classificação ao renderizador.
 - `tests/` cobre o catálogo, a comparação, a geometria e a cobertura dos idiomas. O GitHub Actions executa a mesma suíte.
@@ -58,4 +61,4 @@ No repositório `saulodias/relational-atlas`, configure **Settings → Pages →
 
 [Metodologia](METHODOLOGY.md) · [Referências](REFERENCES.md) · [Histórico de mudanças](CHANGELOG.md) · [Orientações de contribuição](AGENTS.md)
 
-O explorador funciona localmente no navegador, sem formulários de dados pessoais, cookies ou envio de eventos de interação. A hospedagem recebe as requisições necessárias para servir os arquivos. O questionário previsto para versões futuras deverá funcionar localmente por padrão, sem transmitir respostas íntimas. Depois dele, o roteiro inclui posicionamento e compatibilidade, visualizações alternativas, coleta voluntária, validação dimensional e revisão contínua da taxonomia.
+O explorador e o questionário funcionam localmente no navegador. As respostas ficam apenas na memória da página e são descartadas ao sair ou recarregar. A hospedagem recebe as requisições necessárias para servir os arquivos. O roteiro inclui visualizações alternativas, eventual coleta voluntária com consentimento separado, validação dimensional e revisão contínua da taxonomia.

@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 0.3.0
+
+- Questionário local com 11 perguntas e entrada na página inicial nos três idiomas.
+- Resultado exploratório com estimativas por eixo, posição no cubo e regiões que incluem o ponto.
+- Opções para pular perguntas e revisar respostas, além de uma explicação do cálculo na metodologia.
+
 ## 0.2.5
 
 - Metodologia e referências completas em português brasileiro, inglês e espanhol. O idioma pode ser trocado no leitor.

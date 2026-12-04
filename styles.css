@@ -56,7 +56,11 @@ button:disabled { opacity: .48; cursor: default; }
 .signal { width: .48rem; height: .48rem; flex: 0 0 auto; border-radius: 50%; background: currentColor; }
 .intro h1 { margin: .55rem 0 .65rem; font-size: clamp(2.65rem, 7.5vw, 5.6rem); font-weight: 680; letter-spacing: -.075em; line-height: 1.02; }
 .intro em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.08em; }
-.intro > p:last-child { margin: 0; max-width: 45rem; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.13rem); line-height: 1.55; }
+.intro .intro-copy { margin: 0; max-width: 45rem; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.13rem); line-height: 1.55; }
+.quiz-entry { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .85rem; margin-block-start: 1.15rem; }
+.quiz-entry a { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: .6rem .9rem; border-radius: .68rem; background: #382455; color: white; font-weight: 700; text-decoration: none; }
+.quiz-entry a:hover { background: #53337a; }
+.quiz-entry p { margin: 0; color: var(--muted); font-size: .87rem; }
 
 .explorer-layout { display: grid; grid-template-areas: "workspace" "catalog" "inspector"; gap: 1rem; }
 .catalog, .inspector { border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }

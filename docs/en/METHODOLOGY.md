@@ -47,4 +47,14 @@ The [initial bibliography](REFERENCES.md) offers starting points with limits of 
 
 Use cognitive interviews to test whether questions mean the same thing to different people and in different Brazilian contexts. With sufficient voluntary data, compare dimensionality and measurement invariance, examine dependence between axes, and assess the stability of clusters through resampling or separate samples. Specify revision criteria in advance and document null results, ambiguities, and disagreements. Validation should be able to retain, split, merge, or discard axes independently of the creators’ preferences.
 
-The planned questionnaire should work locally by default. Any future research data collection should require separate affirmative consent, data minimization, and clear retention rules. Version 0.1 introduces exploration and comparison.
+Any future research data collection should require separate affirmative consent, data minimization, and clear retention rules.
+
+## Exploratory quiz · v0.3
+
+Choose a relationship or network to answer about. Nine questions inform the axes. Exclusivity uses three questions about current agreements. Sharing uses three questions about everyday life over the past three months. Commitment uses three questions about shared expectations, agreed plans, and future responsibilities. Two optional questions about sexual practice and preference give context to the agreement and stay outside the score.
+
+Answer options use illustrative values. For exclusivity, openness, conditional permission, and exclusivity correspond to 0, 50, and 100. Sharing and commitment use scales of 0, 25, 50, 75, and 100. Each axis averages the scored answers and rounds to the nearest multiple of 5. At least two of its three items need scored answers. No agreement, unknown, not applicable, and skipped items stay outside the average.
+
+The point appears when all three axes have estimates. A region appears in the list if its three closed intervals contain the point. There may be several regions or none. The estimates and boundaries support exploration and await empirical validation.
+
+Answers stay in the page’s memory and clear when you leave or reload. The quiz runs in the browser without an account.

@@ -15,6 +15,7 @@ export function createCube(canvas, onPick, onZoom) {
 
   let view = { ...defaultView };
   let volumes = [];
+  let point = null;
   let hitFaces = [];
   let frame = 0;
   let moved = false;
@@ -129,6 +130,20 @@ export function createCube(canvas, onPick, onZoom) {
       if (camera.depth(normal) > 0) polygon(indices.map(index => corners[index]), null, '#d3bce35e');
     }
     drawAxes(camera, width, height);
+    if (point) {
+      const marker = camera.project(point);
+      context.beginPath();
+      context.arc(marker.x, marker.y, 8, 0, Math.PI * 2);
+      context.fillStyle = '#17132a';
+      context.fill();
+      context.strokeStyle = '#fff4dd';
+      context.lineWidth = 1.8;
+      context.stroke();
+      context.beginPath();
+      context.arc(marker.x, marker.y, 3, 0, Math.PI * 2);
+      context.fillStyle = '#ffd382';
+      context.fill();
+    }
   }
 
   function render() {
@@ -148,7 +163,7 @@ export function createCube(canvas, onPick, onZoom) {
 
   function setZoom(value) {
     view.zoom = limit(value, .7, 1.3);
-    onZoom(view.zoom);
+    onZoom?.(view.zoom);
     render();
   }
 
@@ -172,7 +187,7 @@ export function createCube(canvas, onPick, onZoom) {
   canvas.addEventListener('pointermove', event => {
     const previous = pointers.get(event.pointerId);
     if (!previous) {
-      if (!pointers.size && event.pointerType === 'mouse') {
+      if (onPick && !pointers.size && event.pointerType === 'mouse') {
         canvas.classList.toggle('is-pickable', Boolean(pick(event)));
       }
       return;
@@ -195,7 +210,7 @@ export function createCube(canvas, onPick, onZoom) {
 
   function endPointer(event) {
     if (!pointers.delete(event.pointerId)) return;
-    if (event.type === 'pointerup' && !moved) {
+    if (onPick && event.type === 'pointerup' && !moved) {
       const region = pick(event);
       if (region) onPick(region.id);
     }
@@ -206,7 +221,8 @@ export function createCube(canvas, onPick, onZoom) {
     canvas.addEventListener(type, endPointer);
   }
   canvas.addEventListener('pointerleave', () => canvas.classList.remove('is-pickable'));
-  new ResizeObserver(render).observe(canvas);
+  const observer = new ResizeObserver(render);
+  observer.observe(canvas);
   render();
 
   return {
@@ -216,6 +232,14 @@ export function createCube(canvas, onPick, onZoom) {
     setVolumes(nextVolumes) {
       volumes = nextVolumes;
       render();
+    },
+    setPoint(nextPoint) {
+      point = nextPoint;
+      render();
+    },
+    destroy() {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
     },
   };
 }

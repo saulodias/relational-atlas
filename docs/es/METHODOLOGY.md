@@ -47,4 +47,14 @@ La [bibliografía inicial](REFERENCES.md) ofrece puntos de partida con límites 
 
 Use entrevistas cognitivas para comprobar si las preguntas significan lo mismo para distintas personas y contextos brasileños. Con datos voluntarios y suficientes, compare la dimensionalidad y la invariancia de medida, examine la dependencia entre ejes y evalúe la estabilidad de los grupos con remuestreo o muestras separadas. Defina los criterios de revisión con antelación y documente los resultados nulos, las ambigüedades y las discrepancias. La validación debe permitir conservar, dividir, unir o descartar ejes con independencia de las preferencias de quienes diseñaron el atlas.
 
-El cuestionario previsto debe funcionar localmente por defecto. Cualquier recogida posterior de datos para investigación debe requerir una acción de consentimiento separada, minimización de los datos y reglas claras de conservación. La v0.1 incorpora la exploración y la comparación.
+Cualquier recogida posterior de datos para investigación debe requerir una acción de consentimiento separada, minimización de los datos y reglas claras de conservación.
+
+## Cuestionario exploratorio · v0.3
+
+Elige un vínculo o una red sobre los que responder. Nueve preguntas alimentan los ejes. La exclusividad usa tres preguntas sobre los acuerdos vigentes. Lo compartido usa tres preguntas sobre la vida cotidiana durante los últimos tres meses. El compromiso usa tres preguntas sobre las expectativas comunes, los planes acordados y las responsabilidades futuras. Dos preguntas opcionales sobre la práctica y la preferencia sexual contextualizan el acuerdo y quedan fuera de la puntuación.
+
+Las opciones usan valores ilustrativos. Para la exclusividad, la apertura, el permiso con condiciones y la reserva corresponden a 0, 50 y 100. Las escalas de lo compartido y del compromiso usan 0, 25, 50, 75 y 100. El resultado de cada eje es el promedio de los ítems puntuables, redondeado al múltiplo de 5 más cercano. Se necesitan al menos dos respuestas puntuables de las tres. Los ítems sin acuerdo, desconocidos, no aplicables y omitidos quedan fuera del promedio.
+
+El punto aparece cuando los tres ejes tienen estimaciones. Una región figura en la lista si sus tres intervalos cerrados contienen el punto. Puede haber varias regiones o ninguna. Las estimaciones y los límites sirven para explorar y aún requieren validación empírica.
+
+Las respuestas quedan en la memoria de la página y se borran al salir o recargar. El cuestionario funciona en el navegador sin una cuenta.
