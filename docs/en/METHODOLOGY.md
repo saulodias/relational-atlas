@@ -53,7 +53,9 @@ Any future research data collection should require separate affirmative consent,
 
 Choose a relationship or network to answer about. Nine questions inform the axes. Exclusivity uses three questions about current agreements. Sharing uses three questions about everyday life over the past three months. Commitment uses three questions about shared expectations, agreed plans, and future responsibilities. Two optional questions about sexual practice and preference give context to the agreement and stay outside the score.
 
-Answer options use illustrative values. For exclusivity, openness, conditional permission, and exclusivity correspond to 0, 50, and 100. Sharing and commitment use scales of 0, 25, 50, 75, and 100. Each axis averages the scored answers and rounds to the nearest multiple of 5. At least two of its three items need scored answers. No agreement, unknown, not applicable, and skipped items stay outside the average.
+Answer options use illustrative values. For exclusivity, openness, conditional permission, and exclusivity correspond to 0, 50, and 100. Sharing and commitment use scales of 0, 25, 50, 75, and 100. Each axis averages the scored answers and rounds to the nearest multiple of 5. At least two of its three items need scored answers. No agreement, no shared expectation, unknown, not applicable, and skipped items stay outside the average.
+
+Sharing answers use estimated percentage ranges. For commitment, continuity distinguishes one-time arrangements, up to one month, more than one month up to six months, a set period over six months, and no set end date. Plans and responsibilities use counts of 0, 1, 2 to 3, 4 to 6, or 7 and above. These thresholds are provisional.
 
 The point appears when all three axes have estimates. A region appears in the list if its three closed intervals contain the point. There may be several regions or none. The estimates and boundaries support exploration and await empirical validation.
 

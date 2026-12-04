@@ -2,10 +2,10 @@ import { axes, regions } from './catalog.mjs';
 import { createCube } from './cube.mjs?v=0.3.0';
 import { documentHref, explorerHref } from './documents.mjs?v=0.2.5';
 import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.0';
-import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from './quiz-model.mjs';
-import en from './quiz-locales/en.mjs';
-import es from './quiz-locales/es.mjs';
-import ptBR from './quiz-locales/pt-BR.mjs';
+import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from './quiz-model.mjs?v=0.3.2';
+import en from './quiz-locales/en.mjs?v=0.3.2';
+import es from './quiz-locales/es.mjs?v=0.3.2';
+import ptBR from './quiz-locales/pt-BR.mjs?v=0.3.2';
 
 const translations = { 'pt-BR': ptBR, en, es };
 const screen = document.querySelector('#quiz-screen');

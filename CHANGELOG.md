@@ -1,5 +1,10 @@
 # Histórico de mudanças
 
+## 0.3.2
+
+- A abertura, o explorador e a metodologia compartilham um fundo contínuo que passa de creme a lavanda e verde suave conforme a rolagem.
+- O questionário esclarece quem faz parte do vínculo ou da rede, distingue acordo, prática e preferência e usa faixas explícitas nas respostas em português, inglês e espanhol.
+
 ## 0.3.1
 
 - Fundos da página inicial se movem suavemente com a rolagem entre a abertura, o explorador e a metodologia.

@@ -53,7 +53,9 @@ Uma eventual coleta de pesquisa deverá exigir ação e consentimento separados,
 
 Escolha um vínculo ou rede para responder. Nove perguntas alimentam os eixos. Exclusividade usa três perguntas sobre os acordos vigentes. Compartilhamento usa três perguntas sobre o cotidiano nos últimos três meses. Compromisso usa três perguntas sobre expectativas comuns, planos combinados e responsabilidades futuras. Duas perguntas opcionais sobre prática e preferência sexual contextualizam o acordo sem alterar o resultado.
 
-As opções do questionário usam valores ilustrativos. Para exclusividade, abertura, permissão com condições e reserva correspondem a 0, 50 e 100. As escalas de compartilhamento e compromisso usam 0, 25, 50, 75 e 100. O resultado de um eixo é a média dos itens pontuáveis, arredondada ao múltiplo de 5 mais próximo, com pelo menos dois dos três itens respondidos. Ausência de acordo, resposta desconhecida, item não aplicável e item pulado ficam fora da média.
+As opções do questionário usam valores ilustrativos. Para exclusividade, abertura, permissão com condições e reserva correspondem a 0, 50 e 100. As escalas de compartilhamento e compromisso usam 0, 25, 50, 75 e 100. O resultado de um eixo é a média dos itens pontuáveis, arredondada ao múltiplo de 5 mais próximo, com pelo menos dois dos três itens respondidos. Ausência de acordo ou de expectativa comum, resposta desconhecida, item não aplicável e item pulado ficam fora da média.
+
+As respostas de compartilhamento usam estimativas em faixas percentuais. Para compromisso, a continuidade distingue um encontro pontual, prazos de até um mês, de mais de um mês a seis meses, de mais de seis meses e ausência de prazo definido. Planos e responsabilidades usam as faixas 0, 1, 2 a 3, 4 a 6 e 7 ou mais. Os limites são provisórios.
 
 O ponto aparece quando os três eixos têm estimativas. Uma região aparece na lista se contiver o ponto em seus três intervalos fechados. Pode haver várias regiões ou nenhuma. As estimativas e os limites servem à exploração e aguardam validação empírica.
 

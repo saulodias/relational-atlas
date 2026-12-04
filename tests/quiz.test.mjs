@@ -39,13 +39,17 @@ test('pontua apenas valores conhecidos e exige duas respostas por eixo', () => {
   assert.deepEqual(result.exclusividade, { score: null, answered: 0, total: 3 });
   assert.deepEqual(result.compartilhamento, { score: 60, answered: 3, total: 3 });
   assert.equal(resultPoint(result), null);
+  const noSharedExpectation = assessAnswers({ ...sample, continuity: 'noSharedExpectation' });
+  assert.deepEqual(noSharedExpectation.compromisso, { score: 75, answered: 2, total: 3 });
   const zeros = assessAnswers({ sexualAgreement: 'open', romanticAgreement: 'open' });
   assert.deepEqual(zeros.exclusividade, { score: 0, answered: 2, total: 3 });
 });
 
 test('a prática sexual e a preferência contextualizam sem alterar as coordenadas', () => {
+  assert.ok('preferReserved' in answerSets.preference);
+  assert.equal(answerSets.preference.preferReserved, null);
   const first = assessAnswers(sample);
-  const second = assessAnswers({ ...sample, sexualPractice: 'yes', sexualPreference: 'reserved' });
+  const second = assessAnswers({ ...sample, sexualPractice: 'yes', sexualPreference: 'preferReserved' });
   assert.deepEqual(first, second);
   assert.deepEqual(resultPoint(first), { exclusividade: 50, compartilhamento: 60, compromisso: 75 });
 });

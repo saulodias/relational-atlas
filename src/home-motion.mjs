@@ -1,23 +1,18 @@
-const nativeScrollAnimation = CSS.supports('animation-timeline: view()') &&
-  CSS.supports('view-timeline-name: --chapter') && CSS.supports('animation-range: cover');
-
-// The same decorative motion on browsers without scroll-driven animations.
-if (!nativeScrollAnimation) {
-  const chapters = [...document.querySelectorAll('.home-chapter')];
+if (!CSS.supports('animation-timeline: scroll(root block)')) {
+  const surface = document.querySelector('.home-surface');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   let frame = 0;
 
+  // Match the ranges of the two CSS color fades.
+  const clamp = value => Math.max(0, Math.min(1, value));
+
   function update() {
     frame = 0;
-    const height = innerHeight;
-    const positions = chapters.map(chapter => {
-      const rect = chapter.getBoundingClientRect();
-      const progress = (height - rect.top) / (height + rect.height);
-      return 2 * Math.max(0, Math.min(1, progress)) - 1;
-    });
-    chapters.forEach((chapter, index) => {
-      chapter.style.setProperty('--chapter-position', positions[index].toFixed(3));
-    });
+    const root = document.documentElement;
+    const progress = clamp(scrollY / Math.max(1, root.scrollHeight - root.clientHeight));
+    surface.style.setProperty('--violet-opacity', clamp((progress - 0.04) / 0.34));
+    surface.style.setProperty('--green-opacity', clamp((progress - 0.62) / 0.38));
+    surface.style.setProperty('--art-position', 2 * progress - 1);
   }
 
   function schedule() {
@@ -27,5 +22,7 @@ if (!nativeScrollAnimation) {
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   motion.addEventListener('change', schedule);
+  // Filters and region details can also change how much of the page is scrollable.
+  new ResizeObserver(schedule).observe(document.body);
   schedule();
 }

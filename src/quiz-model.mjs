@@ -6,10 +6,10 @@ const shared = { none: 0, smallPart: 25, half: 50, most: 75, nearlyAll: 100, ...
 export const answerSets = {
   agreement: { open: 0, conditional: 50, reserved: 100, noAgreement: null, ...uncertainty },
   shared,
-  horizon: { oneOff: 0, nearTerm: 25, comingMonths: 50, longTerm: 75, indefinite: 100, noAgreement: null, ...uncertainty },
+  horizon: { oneOff: 0, nearTerm: 25, comingMonths: 50, longTerm: 75, indefinite: 100, noSharedExpectation: null, ...uncertainty },
   future: { noFuture: 0, one: 25, aFew: 50, several: 75, extensive: 100, ...uncertainty },
   practice: { no: null, yes: null, ...uncertainty },
-  preference: { open: null, conditional: null, reserved: null, noPreference: null, ...uncertainty },
+  preference: { preferOpen: null, preferConditional: null, preferReserved: null, noPreference: null, ...uncertainty },
 };
 
 export const questions = [
