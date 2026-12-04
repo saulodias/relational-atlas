@@ -13,7 +13,6 @@ export default {
   begin: 'Mapear um vínculo',
   privacy: 'As respostas ficam nesta página e somem ao sair ou recarregar. Você pode pular qualquer pergunta.',
   scenarios: {
-    name: 'Suas preferências',
     intro: 'Imagine um vínculo ou uma rede em que gostaria de estar. Explore seis situações e veja a quais você estaria aberto.',
     begin: 'Explorar os cenários',
     help: 'Quão aberto você estaria a esse acordo?',

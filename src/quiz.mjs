@@ -4,9 +4,9 @@ import { documentHref, explorerHref } from './documents.mjs?v=0.2.5';
 import { createTranslator, locales, resolveLanguage } from './i18n.mjs?v=0.3.6';
 import { answerSets, assessAnswers, matchingRegions, questions, resultPoint } from './quiz-model.mjs?v=0.3.2';
 import { opennessAnswers, preferenceProfile, preferenceScenarios } from './preference-model.mjs?v=0.4.0';
-import en from './quiz-locales/en.mjs?v=0.4.0';
-import es from './quiz-locales/es.mjs?v=0.4.0';
-import ptBR from './quiz-locales/pt-BR.mjs?v=0.4.0';
+import en from './quiz-locales/en.mjs?v=0.4.1';
+import es from './quiz-locales/es.mjs?v=0.4.1';
+import ptBR from './quiz-locales/pt-BR.mjs?v=0.4.1';
 
 const translations = { 'pt-BR': ptBR, en, es };
 const screen = document.querySelector('#quiz-screen');
@@ -50,19 +50,20 @@ function updateLanguage() {
 
 function renderIntro(text) {
   screen.innerHTML = `<section class="quiz-hero" aria-labelledby="quiz-title">
-    <h1 id="quiz-title" tabindex="-1">${text.heading} <em>${text.emphasis}</em></h1>
-    <div class="quiz-modes">
-      <section class="quiz-mode" aria-labelledby="quiz-scenarios-title">
-        <h2 id="quiz-scenarios-title">${text.scenarios.name}</h2>
+    <div class="quiz-feature">
+      <div class="quiz-feature-copy">
+        <h1 id="quiz-title" tabindex="-1">${text.heading} <em>${text.emphasis}</em></h1>
         <p id="quiz-scenarios-intro">${text.scenarios.intro}</p>
-        <button type="button" data-action="begin-scenarios" class="quiz-primary" aria-describedby="quiz-scenarios-intro">${text.scenarios.begin}</button>
-      </section>
-      <section class="quiz-mode" aria-labelledby="quiz-relationship-title">
+        <button type="button" data-action="begin-scenarios" class="quiz-primary" aria-describedby="quiz-scenarios-intro">${text.scenarios.begin}${icon('arrow-right')}</button>
+      </div>
+    </div>
+    <section class="quiz-secondary" aria-labelledby="quiz-relationship-title">
+      <div>
         <h2 id="quiz-relationship-title">${text.relationshipName}</h2>
         <p id="quiz-relationship-intro">${text.introduction}</p>
-        <button type="button" data-action="begin" class="action-button" aria-describedby="quiz-relationship-intro">${text.begin}</button>
-      </section>
-    </div>
+      </div>
+      <button type="button" data-action="begin" class="quiz-secondary-action" aria-describedby="quiz-relationship-intro">${text.begin}${icon('arrow-right')}</button>
+    </section>
     <p class="quiz-privacy">${text.privacy}</p>
   </section>`;
 }
@@ -76,7 +77,7 @@ function renderQuestion(text, atlas) {
   const axis = axes.find(axis => axis.key === question.axis);
   const color = axis?.color ?? '#bca4ff';
   const section = scenario ? text.scenarios.themes[question.axis] : axis ? atlas.locale.axes[axis.key] : text.context;
-  const kind = scenario ? text.kinds.preference : text.kinds[question.kind];
+  const topic = scenario ? section : `${section} · ${text.kinds[question.kind]}`;
   const selected = answers[question.id];
   const isScale = scenario || question.options === 'shared' || question.options === 'future';
   const layout = isScale ? ' quiz-choice-list--scale' : question.options === 'horizon' ? ' quiz-choice-list--horizon' : '';
@@ -89,11 +90,11 @@ function renderQuestion(text, atlas) {
     <input class="sr-only" type="radio" name="quiz-answer" value="${answer}" ${answer === selected ? 'checked' : ''}>
     ${level ? `<span class="quiz-scale-dot" style="--level:${level}" aria-hidden="true"></span>` : ''}
     <span class="quiz-option-text">${labels[answer]}</span>
-    <span class="quiz-choice-check" aria-hidden="true">${icon('check')}</span>
+    ${scenario && level ? '' : `<span class="quiz-choice-check" aria-hidden="true">${icon('check')}</span>`}
   </label>`;
 
-  screen.innerHTML = `<section class="quiz-question" aria-labelledby="quiz-title" style="--quiz-accent:${color}">
-    <div class="quiz-question-meta"><span>${section} · ${kind}</span><span>${progress}</span></div>
+  screen.innerHTML = `<section class="quiz-question${scenario ? ' quiz-question--scenario' : ''}" aria-labelledby="quiz-title" style="--quiz-accent:${color}">
+    <div class="quiz-question-meta"><span>${topic}</span><span>${progress}</span></div>
     <progress max="${total}" value="${step + 1}" aria-label="${progress}"></progress>
     <h1 id="quiz-title" tabindex="-1">${prompt}</h1>
     <p id="quiz-help" class="quiz-question-help">${help}</p>
@@ -137,14 +138,14 @@ function renderPreferences(text, atlas) {
   const profile = preferenceProfile(answers);
   const answered = profile.filter(({ answer }) => answer !== null).length;
   const count = format(copy.coverage, { answered: atlas.number(answered), total: atlas.number(profile.length) });
-  screen.innerHTML = `<section class="quiz-results" aria-labelledby="quiz-title">
+  screen.innerHTML = `<section class="quiz-results quiz-preferences" aria-labelledby="quiz-title">
     <header class="quiz-result-heading">
       <p class="eyebrow quiz-eyebrow">${icon('list-checks')}${count}</p>
       <h1 id="quiz-title" tabindex="-1">${copy.resultTitle}</h1>
       <p>${copy.resultCopy}</p>
     </header>
     <div class="quiz-profile">
-      ${axes.map(({ key, color }) => `<section class="quiz-panel quiz-profile-group" style="--axis:${color}">
+      ${axes.map(({ key }) => `<section class="quiz-profile-group">
         <h2>${copy.themes[key]}</h2>
         <dl>${profile.filter(({ axis }) => axis === key).map(({ id, answer }) =>
           `<div><dt>${copy.prompts[id]}</dt><dd>${answer === null ? copy.skipped : copy.options[answer]}</dd></div>`).join('')}</dl>

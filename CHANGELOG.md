@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.4.1
+
+- A abertura, os cenários e o perfil de preferências ganham nova tipografia e uma composição mais simples. A escala de cinco círculos usa uma única superfície.
+
 ## 0.4.0
 
 - Seis cenários abrem o questionário com uma escala de preferências de cinco posições. O perfil reúne as respostas por tema.
