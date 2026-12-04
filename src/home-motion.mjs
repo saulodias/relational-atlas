@@ -32,6 +32,12 @@ function arrival(top, height, remaining) {
   return remaining <= 0 ? 1 : ease((start - top) / Math.max(1, start - end));
 }
 
+function fadeContent(layer, nextArrival) {
+  const opacity = 1 - nextArrival;
+  layer.style.setProperty('--content-opacity', opacity);
+  layer.style.setProperty('--content-pointer-events', opacity > .08 ? 'auto' : 'none');
+}
+
 function updateMotion() {
   frame = 0;
   if (!motion.matches) return;
@@ -44,12 +50,16 @@ function updateMotion() {
   const readingBounds = reading.getBoundingClientRect();
   const mapDepth = ease((height - mapBounds.top) / (height + mapBounds.height));
   const readingDepth = ease((height - readingBounds.top) / (height + readingBounds.height));
+  const mapArrival = arrival(mapTop, height, remaining);
+  const readingArrival = arrival(readingBounds.top, height, remaining);
 
   intro.style.setProperty('--contour-depth', mapDepth);
   mapView.style.setProperty('--map-depth', mapDepth);
-  map.style.setProperty('--arrival', arrival(mapTop, height, remaining));
+  map.style.setProperty('--arrival', mapArrival);
   reading.style.setProperty('--contour-depth', readingDepth);
-  reading.style.setProperty('--arrival', arrival(readingBounds.top, height, remaining));
+  reading.style.setProperty('--arrival', readingArrival);
+  fadeContent(intro, mapArrival);
+  fadeContent(map, readingArrival);
 }
 
 function scheduleMotion() {

@@ -1,5 +1,9 @@
 # Histórico de mudanças
 
+## 0.3.8
+
+- O conteúdo da camada anterior desaparece gradualmente enquanto a próxima entra. O fundo permanece visível durante a sobreposição.
+
 ## 0.3.7
 
 - A rolagem faz uma pausa visual entre as camadas. O título e o botão de redefinir acompanham o cubo enquanto o painel estiver na tela, e o fade termina mais cedo.
